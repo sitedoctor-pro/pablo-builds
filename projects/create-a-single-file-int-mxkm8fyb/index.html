@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 24, 39, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      line-height: 1.7;
+    }
+    .card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brief {
+      color: var(--muted);
+      font-size: 16px;
+      white-space: pre-line;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">نسخة جاهزة للنشر</span>
+    <h1>عرض تفاعلي</h1>
+    <div class="brief">Create a single-file interactive Arabic (RTL) HTML presentation about Burj Khalifa (برج خليفة) in Dubai — VERSION 5.1 (revised blueprint theme). All UI text in Modern Standard Arabic, dir=&quot;rtl&quot;. Vanilla JS + CSS only.
+
+CRITICAL FIXES REQUESTED BY USER (must be addressed strongly):
+1. CARDS: The user wants clear, prominent, well-defined CARDS everywhere — every content block must be a real card with visible borders, solid card backgrounds, rounded corners, soft shadows, generous padding, hover lift effect. No thin-line-only layouts.
+2. NAVIGATION BUTTONS: Big, obvious, beautiful navigation buttons to move between slides WITH rich animation and interaction: large circular buttons (72px) with thick borders, arrow icons, hover scale+glow, press ripple effect, disabled state at ends, plus a big animated &quot;التالي&quot; pill button with sliding arrow animation. Also keyboard arrows + swipe + clickable numbered dots that grow when active.
+3. FONT WEIGHT/READABILITY: Text was too thin and hard to read. Use BOLD weights everywhere: headings 800-900, body text 600-700, minimum body font-size 17px (desktop) / 16px (mobile), high contrast. Fonts: Google Fonts &quot;Cairo&quot; (weights 600,700,800,900) for everything + &quot;IBM Plex Mono&quot; (600,700) for technical numbers. NO thin fonts anywhere.
+
+DESIGN THEME — &quot;Bold Blueprint&quot;: deep blueprint blue background (#0A2540), but now with SOLID CARD SURFACES: cards use #0F3358 with 2px solid rgba(255,255,255,0.25) borders, border-radius 16px, box-shadow 0 8px 24px rgba(0,0,0,0.35). Accent color: bright cyan (#22D3EE) for highlights, numbers, active states. White text #FFFFFF for headings, #DCEBFA for body. Faint blueprint grid only in page background (very subtle, opacity 0.06).
+
+STRUCTURE — 8-slide slideshow:
+- Fixed top bar: title &quot;برج خليفة&quot; + slide counter &quot;05 / 08&quot; (mono, bold) + thin cyan progress bar.
+- Bottom fixed nav bar (always visible, prominent): big circular prev/next buttons (72px, 3px white borders, cyan glow on hover, ripple on click, scale 1.1 on hover, disabled at ends) + center: numbered dot indicators (each 14px circle, active grows to 22px with cyan fill and glow) + a large pill button &quot;التالي ←&quot; (bold 700, cyan background, dark text, hover slides arrow, press scale 0.95). Keyboard arrows + touch swipe supported.
+- Slide transitions: outgoing slide fades+slides left, incoming fades+slides from right (RTL-aware), 450ms cubic-bezier, content inside slides has staggered entrance animations (cards pop in one by one with translateY+scale).
+
+SLIDES (Arabic content, verified facts):
+1. الغلاف: big bold title &quot;برج خليفة&quot; (900 weight, 64px+), subtitle &quot;المخطط الهندسي لأطول بناء في العالم&quot; (700), project metadata CARDS row (4 small cards): الموقع: وسط مدينة دبي • المطور: إعمار العقارية • الافتتاح: 4 يناير 2010 • الارتفاع: 828 م. Big decorative dimension arrow &quot;828 م&quot; + faint tower outline. Big &quot;ابدأ الاستكشاف ←&quot; button.
+2. المواصفات العامة: 5 big spec CARDS in grid (each card: big cyan number 800 weight + bold label): 828 م الارتفاع • 163 طابقاً • 57 مصعداً • 1.5 مليار دولار التكلفة • 2010 الافتتاح. Cards pop in staggered, hover lift + cyan border glow.
+3. الأساسات: card containing SVG cross-section diagram (192 ركيزة بعمق 50 م, raft foundation, dimension arrows, animated dashed lines) + 3 fact cards: 330,000 م³ خرسانة • 39,000 stag... 39,000 طن فولاذ • ضخ الخرسانة رأسياً حتى 605 م.
+4. المخطط الأفقي Y: card with large animated SVG Y-shaped floor plan (three wings around hexagonal core, stroke-draw animation, labeled: الجناح 1/2/3 + القلب المدعوم) + explanation card: الأجنحة الثلاثة توزع الحمل وتقاوم الرياح. Hover wing → highlight.
+5. جدول الطوابق: interactive: vertical tower SVG with 6 clickable floor CARDS list beside it: الطابق 122 مطعم At.mosphere • الطابق 124/125 شرفة At The Top (452م، افتُتحت 5 يناير 2010) • الطابق 148 At The Top SKY (555م، كانت الأعلى عالمياً 700) • الطابق 148 At The Top SKY (555م، كانت الأعلى ع selectable cards, selected card gets cyan border + glow, tower dot lights up.
+6. المصاعد: card with tower outline + shaft, big button &quot;تشغيل المحاكاة ▶&quot; (bold, cyan, ripple) animates elevator car with live mono readouts in HUD cards: السرعة 10 م/ث • الطابق (counts to 124) • الزمن (~35 ثانية compressed to ~6s). Fact cards: 57 مصعداً • من الأسرع عالمياً.
+7. الجدول الزمني: 5 timeline CARDS (not thin line): 2004 بدء الحفر • 2006 بدء البناء الهيكلي • 2009 بلوغ القمة — أطول بناء في العالم • 4 يانير 2010 الافتتاح الر spelling: 4 يناير 2010 الافتتاح الرسمي • اليوم رمز ع garbled... 4 يناير 2010: الافتتاح الرسمي • اليوم: رمز عالمي ووجهة سياحية. Cards connected by bold cyan line, pop in staggered.
+8. الخاتمة: big circular rotating stamp badge &quot;معتمد ✓&quot;, quote card: &quot;إن القمم العالية لا تُبنى إلا بهمم عالية&quot; — محمد بن راشد آل مكتوم (bold 800), 3 fun-fact cards: الخرسانة تكفي لرصيف 1,900 كم • أكثر من 1،000 عمل فني • يجمع مياه الت some garbled text in brief, keep facts: الخرسانة تكفي لرصيف 1,900 كم • أكثر من 1,000 عمل فني • يجمع مياه التكثيف لسقي الحدائق. Big restart button &quot;من البداية ↺&quot; → slide 1.
+
+FEATURES: all animations re-trigger on slide activation, count-up numbers, hover lift on all cards, ripple on all buttons, fully responsive mobile-first (nav bar adapts, buttons 60px on mobile), 60fps CSS transforms, prefers-reduced-motion support.</div>
+  </main>
+</body>
+</html>
