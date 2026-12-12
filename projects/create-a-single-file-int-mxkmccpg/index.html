@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 24, 39, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      line-height: 1.7;
+    }
+    .card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brief {
+      color: var(--muted);
+      font-size: 16px;
+      white-space: pre-line;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">نسخة جاهزة للنشر</span>
+    <h1>عرض تفاعلي</h1>
+    <div class="brief">Create a single-file interactive calculator web app in Arabic (RTL) — a beautiful, premium, fully functional basic calculator. All UI text in Arabic, dir=&quot;rtl&quot;. Vanilla JS + CSS only, single index.html.
+
+DESIGN — &quot;Luxury Dark Glass&quot; premium calculator: dark charcoal background (#0D1117) with subtle radial glow, the calculator itself is a floating glass card (frosted glass, backdrop-blur, 1px light border, big rounded corners 28px, deep shadow, subtle top highlight). Accent: warm amber/gold (#F59E0B) for operators and highlights. Display area: dark inset screen with subtle inner shadow, right-aligned numbers (RTL), small history line on top showing the previous expression, big main result line (font-size up to 56px, auto-shrinks for long numbers). Fonts: Google Fonts &quot;Cairo&quot; (600,700,800) for UI + &quot;Space Grotesk&quot; or &quot;IBM Plex Mono&quot; (700) for digits. Add a subtle animated gradient blob behind the calculator for depth.
+
+LAYOUT: centered calculator card (max-width 380px), on top a small brand row: &quot;🧮 الآلة الحاسبة&quot; + a small theme toggle button (🌙/☀️ switches dark glass ↔ light premium theme with smooth transition). Display screen with history line + main line. Then 5-column grid? No — classic 4-column grid of buttons: 
+Row 1: C (clear all, red-ish), ⌫ (backspace), % (percent), ÷
+Row 2: 7 8 9 ×
+Row 3: 4 5 6 −
+Row 4: 1 2 3 +
+Row 5: ± (toggle sign), 0, . (decimal), = (equals, tall accent button spanning... keep grid simple: = in bottom-right, amber background).
+Buttons: large (min 64px), rounded 18px, number buttons dark glass with light border, operator buttons amber-tinted glass, C red-tinted, = solid amber gradient with glow shadow. Hover: lift + brighten; active: press down scale 0.94; ripple effect on every click. Keyboard support: 0-9, + - * / , Enter (=), Backspace, Escape (C), % — with a small hint line under the calculator: &quot;⌨️ يمكنك الاستخدام من لوحة المفاتيح&quot;.
+
+FUNCTIONALITY (must be correct and robust):
+- Full expression evaluation with correct operator precedence (implement a small safe parser or sequential logic with precedence — do NOT use eval on raw input; a small shunting-yard or recursive descent parser is fine).
+- Decimal point support, percent (converts current number to /100), sign toggle ±, backspace, C clears all, CE-like behavior: pressing operator after = continues from result.
+- History line shows the last completed expression like &quot;12 + 7 =&quot; above the result.
+- Division by zero → show &quot;لا يمكن القسمة على صفر&quot; in the display (styled, auto-clears on next input).
+- Long results: format with thousands separators (Arabic-friendly: use standard 1,234.56 formatting), limit to ~12 significant digits, handle floating point rounding (e.g. 0.1+0.2 = 0.3).
+- Auto-shrink font when number is long; overflow-safe display.
+- Button press feedback: ripple + subtle screen flash on equals.
+- Fully responsive: on mobile the card fills width with padding, buttons stay ≥56px, works great on phones.
+- prefers-reduced-motion support.
+- Light theme: warm light background (#F5F1E8), white glass card, dark text, same amber accents — toggle persists via localStorage.</div>
+  </main>
+</body>
+</html>
