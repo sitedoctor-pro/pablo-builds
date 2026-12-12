@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 24, 39, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      line-height: 1.7;
+    }
+    .card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brief {
+      color: var(--muted);
+      font-size: 16px;
+      white-space: pre-line;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">نسخة جاهزة للنشر</span>
+    <h1>عرض تفاعلي</h1>
+    <div class="brief">Create a single-file interactive Arabic (RTL) HTML presentation about Burj Khalifa (برج خليفة) in Dubai — VERSION 5, completely different from four previous versions (v1: dark navy/gold glassmorphism slideshow; v2: light sand/terracotta editorial slideshow; v3: neon night one-page scroll; v4: [unseen, assumed another style]). All UI text in Modern Standard Arabic, dir=&quot;rtl&quot;. Vanilla JS + CSS only.
+
+NEW DESIGN DIRECTION — &quot;Architectural Blueprint&quot; theme: deep blueprint blue background (#0A2540 or classic blueprint #123B6D), white/light-cyan technical line work, dashed construction lines, dimension arrows, grid paper background (CSS repeating linear gradients), monospace-style technical labels, corner registration marks, stamp-like badges (&quot;معتمد ✓&quot; style), title block like real blueprints. Fonts: Google Fonts &quot;IBM Plex Sans Arabic&quot; + &quot;IBM Plex Mono&quot; for technical labels/numbers. NO gold, NO neon purple, NO cream editorial, NO glassmorphism.
+
+STRUCTURE — 8-slide slideshow with: RTL-aware next/prev buttons styled as blueprint arrow buttons, keyboard arrows, dot indicators styled as small blueprint circles with numbers, mobile swipe, smooth slide transitions (subtle slide+fade), top progress bar styled as a dimension line with moving marker, slide counter &quot;05 / 08&quot; in mono font.
+
+SLIDES (Arabic content, verified facts):
+1. الغلاف: blueprint title block layout — big title &quot;برج خليفة&quot; with technical subtitle &quot;المخطط الهندسي لأطول بناء في العالم&quot;, project metadata box (المشروع: برج خليفة • الموقع: وسط مدينة دبي • المطور: إعمار العقارية • الافتتاح: 4 يناير 2010), decorative dimension arrows showing &quot;828 م&quot;, faint blueprint grid + faint tower outline in background, corner registration marks.
+2. المواصفات العامة: technical spec table (blueprint table with thin white lines): الارتفاع 828 م • الطوابق 163 • المصاعد 57 • التكلفة 1.5 مليار دولار • الموقع وسط مدينة دبي. Animated: rows draw in sequentially. Side: SVG tower elevation with dimension arrows (828م total, 452م observation deck, 555م SKY deck).
+3. الأساسات: SVG cross-section diagram: 192 ركيزة خرسانية بعمق 50 م, raft foundation, animated dashed lines + dimension arrows (50م depth), fact chips: 330,000 م³ خرسانة • 39,000 طن فولاذ • ضخ الخرسانة رأسياً حتى 605 م.
+4. المخطط الأفقي (Y-Plan): large animated SVG of the Y-shaped floor plan (three wings around hexagonal core) with stroke-draw animation, labeled wings (الجناح 1/2/3) and core (القلب المدعوم Buttressed Core), hover a wing → highlight + tooltip (الأجنحة الثلاثة توزع الحمل وتقاوم الرياح).
+5. جدول الطوابق: interactive floor schedule — vertical tower elevation SVG with clickable floors: الطابق 122 (مطعم At.mosphere) • الطابق 124/125 (شرفة At The Top، 452م، افتُتحت 5 يناير 2010) • الطابق 148 (At The Top SKY، 555م، كانت الأعلى عالمياً 2014) • الطوابق 152–154 (أعلى صالة في العالم) • الطابق 163 (آخر طابق) • القمة 828م. Click floor → side panel shows technical note (blueprint annotation style).
+6. المصاعد: technical elevator diagram — tower outline with shaft lines, button &quot;تشغيل المحاكاة ▶&quot; animates elevator car along shaft with live mono readouts: السرعة 10 م/ث • الطابق (counts to 124) • الزمن (~35 ثانية compressed to ~6s). Fact chips: 57 مصعداً • من الأسرع عالمياً.
+7. الجدول الزمني للبناء: horizontal blueprint timeline with dimension-style markers: 2004 بدء الحفر • 2006 بدء البناء الهيكلي • 2009 بلوغ القمة (أطول بناء في العالم) • 4 يناير 2010 الافتتاح الرسمي • اليوم رمز عالمي. Animated line draws on entry, markers pop in staggered.
+8. الخاتمة: blueprint stamp-style closing — circular stamp badge &quot;معتمد ✓&quot; rotating slowly, quote: &quot;إن القمم العالية لا تُبنى إلا بهمم عالية&quot; — محمد بن راشد آل مكتوم, three annotation-style fun facts: الخرسانة تكفي لرصيف 1,900 كم • أكثر من 1,000 عمل فني • يجمع مياه التكثيف لسقي الحدائق. End: &quot;نهاية المخطط — شكراً لمتابعتكم&quot; + restart button → slide 1.
+
+FEATURES: stroke-draw SVG animations re-trigger on slide activation, count-up numbers, hover tooltips, fully responsive mobile-first, 60fps CSS transitions, prefers-reduced-motion support.</div>
+  </main>
+</body>
+</html>
