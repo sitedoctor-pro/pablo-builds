@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 2026 — البريزونطاسيون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--blue:#1CB0F6;--blue-dark:#1899D6;--green:#58CC02;--green-dark:#46A302;--red:#FF4B4B;--yellow:#FFC800;--purple:#CE82FF;--bg:#F7F9FB;--text:#3C3C3C;--muted:#777;--border:#E5E5E5}*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}body{background:var(--bg);color:var(--text);min-height:100vh}.app{max-width:820px;margin:0 auto;padding:16px 16px 90px}.topbar{position:sticky;top:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:2px solid var(--border)}.topbar-left{display:flex;align-items:center;gap:14px}.brand{font-weight:900;font-size:1.15rem;color:var(--blue-dark);display:flex;align-items:center;gap:8px}.stats{display:flex;gap:14px;font-weight:800;font-size:.95rem}.stat{display:flex;align-items:center;gap:5px}.xp{color:var(--yellow)}.hearts{color:var(--red)}.streak{color:#FF9600}.screen{display:none;animation:pop .35s ease}.screen.active{display:block}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}.hero{text-align:center;padding:34px 10px 22px}.hero h1{font-size:2rem;font-weight:900;color:var(--blue-dark);line-height:1.25}.hero p{color:var(--muted);font-weight:700;margin-top:10px;font-size:1.05rem}.hero .big{font-size:3.2rem;display:block;margin-bottom:8px}.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:1rem;padding:14px 18px;border-radius:16px;color:#fff;background:var(--green);box-shadow:0 4px 0 var(--green-dark);transition:transform .06s,box-shadow .06s;text-transform:uppercase;letter-spacing:.5px}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dark)}.btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blue-dark)}.btn.blue:active{box-shadow:0 1px 0 var(--blue-dark)}.btn.ghost{background:#fff;color:var(--blue-dark);border:2px solid var(--border);box-shadow:0 3px 0 var(--border)}.btn.ghost:active{box-shadow:0 1px 0 var(--border)}.btn:disabled{opacity:.45;cursor:not-allowed}.unit{margin-top:26px}.unit-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.unit-head h2{font-size:1.15rem;font-weight:900}.unit-head span{font-size:.8rem;font-weight:800;color:var(--muted);background:#fff;border:2px solid var(--border);padding:4px 10px;border-radius:999px}.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}.node{width:74px;height:64px;border-radius:50% 50% 46% 46%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;cursor:pointer;border:none;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s;position:relative}.node:active{transform:translateY(3px)}.node.done{background:var(--green);box-shadow:0 6px 0 var(--green-dark)}.node.locked{background:#E5E5E5;box-shadow:0 6px 0 #C8C8C8;cursor:not-allowed}.node.current{background:var(--blue);box-shadow:0 6px 0 var(--blue-dark);animation:bounce 1.6s infinite}.node.boss{background:var(--purple);box-shadow:0 6px 0 #A568CC}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.node .tip{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}.node:hover .tip{opacity:1}.lesson{max-width:640px;margin:0 auto}.progress{height:16px;background:#E5E5E5;border-radius:999px;overflow:hidden;margin:14px 0 22px}.progress .fill{height:100%;width:0%;background:var(--green);border-radius:999px;transition:width .4s ease}.q-title{font-size:1.35rem;font-weight:900;margin-bottom:18px;line-height:1.4}.opts{display:grid;gap:12px}.opt{background:#fff;border:2px solid var(--border);border-radius:14px;padding:14px 16px;font-weight:700;font-size:1rem;cursor:pointer;text-align:right;transition:all .15s;font-family:inherit;color:var(--text)}.opt:hover{border-color:var(--blue);background:#F0FAFF}.opt.sel{border-color:var(--blue);background:#DDF4FF;box-shadow:0 3px 0 var(--blue-dark)}.opt.correct{border-color:var(--green);background:#D7FFB8;box-shadow:0 3px 0 var(--green-dark)}.opt.wrong{border-color:var(--red);background:#FFDFE0;box-shadow:0 3px 0 var(--red)}.feedback{margin-top:18px;border-radius:14px;padding:14px 16px;font-weight:800;display:none;align-items:flex-start;gap:10px;line-height:1.6}.feedback.show{display:flex}.feedback.good{background:#D7FFB8;color:var(--green-dark)}.feedback.bad{background:#FFDFE0;color:#C93A3A}.feedback .ic{font-size:1.5rem}.lesson-actions{display:flex;gap:10px;margin-top:22px}.lesson-actions .btn{flex:1}.checkbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--border);padding:14px 16px;display:none;z-index:60}.checkbar.show{display:block}.checkbar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px}.checkbar .btn{flex:1}.checkbar .btn.gray{background:#E5E5E5;color:#AFAFAF;box-shadow:0 4px 0 #C8C8C8}.result{text-align:center;padding:40px 16px}.result .emoji{font-size:4rem;display:block;margin-bottom:10px}.result h2{font-size:1.7rem;font-weight:900;color:var(--green-dark);margin-bottom:8px}.result p{color:var(--muted);font-weight:700;margin-bottom:20px}.result .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}.chip{background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px 18px;font-weight:900}.chip b{color:var(--yellow);font-size:1.3rem}.info-card{background:#fff;border:2px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px}.info-card h3{font-weight:900;font-size:1.1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}.info-card p{color:#555;font-weight:600;line-height:1.8;font-size:.98rem}.info-card .tag{display:inline-block;background:#DDF4FF;color:var(--blue-dark);font-size:.72rem;font-weight:900;padding:3px 10px;border-radius:999px;margin-bottom:10px}.footer-note{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;margin-top:30px}@media(max-width:560px){.hero h1{font-size:1.55rem}}</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="brand">🦉 AI 2026</div>
+      <div class="stats">
+        <div class="stat streak">🔥 <span id="streak">0</span></div>
+        <div class="stat xp">⚡ <span id="xp">0</span> XP</div>
+        <div class="stat hearts">❤️ <span id="hearts">5</span></div>
+      </div>
+    </div>
+    <button class="btn ghost" id="homeBtn" style="width:auto;padding:8px 14px;font-size:.8rem">🏠</button>
+  </div>
+
+  <section id="home" class="screen active">
+    <div class="hero">
+      <span class="big">🦉</span>
+      <h1>الذكاء الاصطناعي فـ 2026 🤖</h1>
+      <p>تعلّم على أقوى تطورات AI فـ 2026 بطريقة دولينجو — دروس قصيرة + كويز + نقاط XP! 💙</p>
+      <button class="btn blue" id="startBtn" style="max-width:340px;margin:18px auto 0">🚀 بدا التعلّم</button>
+    </div>
+    <div class="unit">
+      <div class="unit-head"><h2>المسار التعليمي</h2><span>5 دروس + كويز</span></div>
+      <div class="path" id="path"></div>
+    </div>
+    <p class="footer-note">المصادر: TechCrunch · The Verge · Reuters · Nature · Stanford HAI</p>
+  </section>
+
+  <section id="info" class="screen">
+    <div class="lesson">
+      <div class="progress"><div class="fill" id="infoFill"></div></div>
+      <div id="infoSlides"></div>
+      <div class="lesson-actions">
+        <button class="btn ghost" id="infoPrev">→ رجوع</button>
+        <button class="btn" id="infoNext">التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="lesson">
+      <div class="progress"><div class="fill" id="quizFill"></div></div>
+      <div id="quizArea"></div>
+    </div>
+    <div class="checkbar" id="checkbar">
+      <div class="inner">
+        <button class="btn gray" id="skipBtn">تخطي</button>
+        <button class="btn" id="checkBtn" disabled>تحقق ✅</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="result">
+      <span class="emoji" id="resEmoji">🎉</span>
+      <h2 id="resTitle">أحسنت!</h2>
+      <p id="resMsg"></p>
+      <div class="row">
+        <div class="chip">⚡ <b id="resXP">0</b> XP</div>
+        <div class="chip">✅ <b id="resCorrect">0</b>/5</div>
+      </div>
+      <button class="btn blue" id="againBtn" style="max-width:340px;margin:0 auto">🔄 عاود الكويز</button>
+      <button class="btn ghost" id="homeFromResult" style="max-width:340px;margin:10px auto 0">🏠 الرئيسية</button>
+    </div>
+  </section>
+</div>
+<script>
+const LESSONS=[
+ {id:1,icon:"🤖",title:"GPT-6.3 Astra"},
+ {id:2,icon:"🦾",title:"Gemini Robotics 2.5"},
+ {id:3,icon:"🧮",title:"AlphaProof Nexus"},
+ {id:4,icon:"💰",title:"استثمارات AI"},
+ {id:5,icon:"⚖️",title:"تنظيم AI"},
+ {id:6,icon:"🏆",title:"الكويز النهائي"}
+];
+const INFO=[
+ {tag:"الدرس 1 · النماذج اللغوية",icon:"🤖",title:"GPT-6.3 Astra",html:"<p>أطلقت OpenAI نموذج <b>GPT-6.3 Astra</b> — أقوى نموذج لغوي حتى الآن:</p><p>🧠 <b>سياق 10 ملايين توكن</b> — يقرأ كتب كاملة دفعة وحدة<br>🌐 <b>متعدد الوسائط</b>: نص، صورة، صوت، فيديو<br>⚡ <b>استدلال متقدم</b> — يفكر خطوة بخطوة قبل الإجابة<br>🗣️ <b>120+ لغة</b> بطلاقة شبه بشرية</p>"},
+ {tag:"الدرس 2 · الروبوتات",icon:"🦾",title:"Gemini Robotics 2.5",html:"<p>Google DeepMind أطلقت <b>Gemini Robotics 2.5</b>:</p><p>🏠 روبوتات منزلية تفهم الأوامر الطبيعية<br>🏭 مصانع ذكية — روبوتات كتعلم من بعضها<br>🚑 مساعدة فالمستشفيات والعيادات<br>📊 <b>47%</b> من الشركات الكبرى عندها روبوتات AI</p>"},
+ {tag:"الدرس 3 · الرياضيات",icon:"🧮",title:"AlphaProof Nexus",html:"<p>DeepMind قدّمت <b>AlphaProof Nexus</b>:</p><p>🏅 حلّ <b>9 مسائل رياضية مفتوحة</b> — من أقدم مسائل الرياضيات<br>📐 برهان رياضي كامل بلا تدخل بشري<br>🤝 تعاون مع الرياضيين باش يتحققو من البراهين<br>🚀 فتح باب جديد للبحث العلمي بمساعدة AI</p>"},
+ {tag:"الدرس 4 · الاقتصاد",icon:"💰",title:"استثمارات AI فـ 2026",html:"<p>الاستثمار العالمي فالذكاء الاصطناعي وصل <b>2.67 تريليون دولار</b> 💸</p><p>📈 نمو <b>38%</b> سنوياً<br>🏢 أكبر 3 صفقات: OpenAI، Anthropic، xAI<br>💡 <b>78%</b> من الشركات كتستعمل AI فشي مجال<br>👷 <b>170 مليون</b> وظيفة جديدة حول العالم</p>"},
+ {tag:"الدرس 5 · التنظيم",icon:"⚖️",title:"قوانين AI فـ 2026",html:"<p>الحكومات بداو ينظمو AI بجدية:</p><p>🇪🇺 <b>EU AI Act</b> — أول قانون شامل فالعالم<br>🇺🇸 أمريكا: قواعد للنماذج الكبيرة<br>🇲🇦 المغرب: استراتيجية وطنية للذكاء الاصطناعي<br>🔒 التركيز: الخصوصية، الشفافية، ومنع التمييز</p>"}
+];
+const QUIZ=[
+ {q:"شحال من توكن فالسياق ديال GPT-6.3 Astra؟",opts:["100 ألف توكن","1 مليون توكن","10 ملايين توكن","مليار توكن"],a:2,ex:"GPT-6.3 Astra عندو سياق 10 ملايين توكن — يقرأ كتب كاملة دفعة وحدة! 📚"},
+ {q:"أشمن شركة أطلقت Gemini Robotics 2.5؟",opts:["OpenAI","Google DeepMind","Meta","NVIDIA"],a:1,ex:"Google DeepMind هي اللي أطلقت Gemini Robotics 2.5 🦾"},
+ {q:"شحال من مسألة رياضية مفتوحة حلّ AlphaProof Nexus؟",opts:["3 مسائل","5 مسائل","9 مسائل","15 مسألة"],a:2,ex:"حلّ 9 مسائل رياضية مفتوحة — من أقدم المسائل فالتاريخ! 🧮"},
+ {q:"شحال وصل الاستثمار العالمي فـ AI فـ 2026؟",opts:["267 مليار $","2.67 تريليون $","26.7 تريليون $","2.67 مليار $"],a:1,ex:"وصل 2.67 تريليون دولار — نمو 38% سنوياً! 💰"},
+ {q:"أشمن بلاد عندها أول قانون شامل للذكاء الاصطناعي؟",opts:["أمريكا 🇺🇸","الصين 🇨🇳","الاتحاد الأوروبي 🇪🇺","اليابان 🇯🇵"],a:2,ex:"الاتحاد الأوروبي مع EU AI Act — أول قانون شامل للـ AI فالعالم! ⚖️"}
+];
+let state={xp:0,hearts:5,streak:0,done:[],cur:null,infoIdx:0,quizIdx:0,correct:0,sel:null,answered:false};
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("ai2026",JSON.stringify({xp:state.xp,hearts:state.hearts,streak:state.streak,done:state.done}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("ai2026"));if(d){state.xp=d.xp||0;state.hearts=d.hearts!=null?d.hearts:5;state.streak=d.streak||0;state.done=d.done||[]}}catch(e){}}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function updateStats(){$("xp").textContent=state.xp;$("hearts").textContent=state.hearts;$("streak").textContent=state.streak}
+function renderPath(){const p=$("path");p.innerHTML="";LESSONS.forEach((l,i)=>{const b=document.createElement("button");b.className="node";const isDone=state.done.includes(l.id);const isCurrent=!isDone&&(i===0||state.done.includes(LESSONS[i-1].id));if(isDone)b.classList.add("done");else if(isCurrent)b.classList.add("current");else b.classList.add("locked");if(l.id===6)b.classList.add("boss");b.innerHTML="<span>"+(isDone?"✅":l.icon)+"</span><span class='tip'>"+l.title+"</span>";b.onclick=()=>{if(b.classList.contains("locked")){shake(b);return}openLesson(l.id)};p.appendChild(b)})}
+function shake(el){el.style.animation="none";void el.offsetWidth;el.style.animation="bounce .3s 2"}
+function openLesson(id){if(id===6){startQuiz();return}state.cur=id;state.infoIdx=0;renderInfo();show("info")}
+function renderInfo(){const s=INFO[state.infoIdx];$("infoSlides").innerHTML="<div class='info-card'><span class='tag'>"+s.tag+"</span><h3>"+s.icon+" "+s.title+"</h3>"+s.html+"</div>";$("infoFill").style.width=((state.infoIdx+1)/INFO.length*100)+"%";$("infoPrev").disabled=state.infoIdx===0;$("infoNext").textContent=state.infoIdx===INFO.length-1?"ابدأ الكويز 🏆":"التالي ←"}
+$("infoNext").onclick=()=>{if(state.infoIdx<INFO.length-1){state.infoIdx++;renderInfo()}else{startQuiz()}};
+$("infoPrev").onclick=()=>{if(state.infoIdx>0){state.infoIdx--;renderInfo()}};
+function startQuiz(){state.quizIdx=0;state.correct=0;renderQuiz();show("quiz")}
+function renderQuiz(){const q=QUIZ[state.quizIdx];state.sel=null;state.answered=false;$("quizArea").innerHTML="<p style='font-weight:900;color:var(--muted);font-size:.85rem;margin-bottom:6px'>سؤال "+(state.quizIdx+1)+" من "+QUIZ.length+"</p><div class='q-title'>"+q.q+"</div><div class='opts'>"+q.opts.map((o,i)=>"<button class='opt' data-i='"+i+"'>"+o+"</button>").join("")+"</div><div class='feedback' id='fb'><span class='ic'></span><span class='txt'></span></div>";$("quizFill").style.width=(state.quizIdx/QUIZ.length*100)+"%";$("checkbar").classList.add("show");$("checkBtn").disabled=true;$("checkBtn").textContent="تحقق ✅";document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(state.answered)return;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");state.sel=+b.dataset.i;$("checkBtn").disabled=false})}
+$("checkBtn").onclick=()=>{if(state.answered){nextQ();return}const q=QUIZ[state.quizIdx];const fb=$("fb");state.answered=true;document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(+b.dataset.i===q.a)b.classList.add("correct");else if(+b.dataset.i===state.sel)b.classList.add("wrong")});if(state.sel===q.a){state.correct++;state.xp+=10;fb.className="feedback show good";fb.querySelector(".ic").textContent="🎉";fb.querySelector(".txt").textContent="مزيان! +10 XP — "+q.ex}else{state.hearts=Math.max(0,state.hearts-1);fb.className="feedback show bad";fb.querySelector(".ic").textContent="💔";fb.querySelector(".txt").textContent="الجواب الصحيح: "+q.opts[q.a]+" — "+q.ex}updateStats();save();$("checkBtn").textContent="التالي ←";$("quizFill").style.width=((state.quizIdx+1)/QUIZ.length*100)+"%"};
+function nextQ(){if(state.quizIdx<QUIZ.length-1){state.quizIdx++;renderQuiz()}else{finish()}}
+function finish(){const pct=state.correct/QUIZ.length;for(let i=1;i<=6;i++){if(!state.done.includes(i))state.done.push(i)}state.streak++;save();renderPath();updateStats();$("checkbar").classList.remove("show");$("resXP").textContent=state.correct*10;$("resCorrect").textContent=state.correct;$("resEmoji").textContent=pct===1?"🏆":pct>=.6?"🎉":"💪";$("resTitle").textContent=pct===1?"ممتاز! سكور كامل!":pct>=.6?"برافو! خدمة زوينة!":"ما عاديش! عاود وحاول مرة أخرى";$("resMsg").textContent=pct===1?"نتي نتا خبير AI 2026 🤖💙":pct>=.6?"باقي شي حاجات صغار، عاود الكويز باش تثبت المعلومات":"رجع للدروس وراجع مزيان، من بعد عاود!";show("result")}
+$("skipBtn").onclick=()=>{if(state.answered){nextQ()}else{state.hearts=Math.max(0,state.hearts-1);updateStats();save();nextQ()}};
+$("againBtn").onclick=()=>startQuiz();
+$("homeBtn").onclick=()=>{renderPath();updateStats();show("home")};
+$("homeFromResult").onclick=()=>{renderPath();updateStats();show("home")};
+$("startBtn").onclick=()=>openLesson(1);
+load();renderPath();updateStats();
+</script>
+</body>
+</html>
