@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>سباق الطريق السريع 🏎️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-box">
+    <h1>🏎️ سباق الطريق السريع</h1>
+    <div class="scores">
+      <div class="score-card">
+        <div class="label">المسافة</div>
+        <div class="value" id="score">0</div>
+      </div>
+      <div class="score-card">
+        <div class="label">أفضل نتيجة</div>
+        <div class="value" id="best">0</div>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="board" width="360" height="520"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big" id="ovTitle">🏎️ سباق الطريق السريع</div>
+        <div class="sub" id="ovSub">حرك السيارة بالأسهم ولا ديق على يمين/يسار الشاشة<br>وتفادى السيارات! 🚗</div>
+        <button onclick="startGame()">▶️ انطلق</button>
+      </div>
+    </div>
+
+    <div class="hint">⬅️➡️ الأسهم ولا ديق على الجهة ديال الشاشة باش تحرك</div>
+  </div>
+
+<script src="game.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
