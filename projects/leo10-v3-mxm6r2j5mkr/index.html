@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="عرض تقديمي تفاعلي عن مسيرة الأسطورة ليونيل ميسي — من روساريو حتى كأس العالم">
+<title>Leo10 — رحلة الأسطورة ليونيل ميسي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">1 / 10</div>
+
+<div class="deck" id="deck">
+
+  <section class="slide hero active">
+    <div class="big10">10</div>
+    <div class="kicker">La Pulga • البرغوث</div>
+    <h1>ليونيل <span class="num">ميسي</span></h1>
+    <p class="sub">رحلة الولد ديال روساريو اللي كان صغير بزاف… وولى أعظم لاعب كتب تاريخ كرة القدم 🐐</p>
+    <button class="start-btn" onclick="next()">ابدأ العرض ←</button>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">من هو؟</div>
+    <h2>البطاقة <span class="blue">التعريفية</span></h2>
+    <ul class="list">
+      <li>👤 <b>الاسم الكامل:</b> ليونيل أندريس ميسي كوتشيتيني</li>
+      <li>🎂 <b>الميلاد:</b> 24 يونيو 1987 — روساريو، الأرجنتين</li>
+      <li>⚽ <b>المركز:</b> مهاجم وصانع ألعاب — الرقم 10</li>
+      <li>📏 <b>الطول:</b> 1.70م — صغير فالطول، عملاق فالملاعب</li>
+      <li>🚀 <b>اللقب:</b> La Pulga — البرغوث، بسبب سرعته ومراوغاته</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="club-tag">🔵🔴 برشلونة</div>
+    <div class="years">2004 — 2021</div>
+    <h2>الحضن اللي <span class="blue">صنع الأسطورة</span></h2>
+    <p class="sub">دخل لا ماسيا وهو فـ 13 عام باش يعالج مشكل الهرمونات… وخرج أسطورة — 21 عام فالنادي وولى الهداف التاريخي ديالو للأبد</p>
+    <div class="stats-row">
+      <div class="stat"><div class="v">672</div><div class="l">هدفاً في 778 مباراة</div></div>
+      <div class="stat"><div class="v">10</div><div class="l">دوريات إسبانية</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">دوري أبطال أوروبا</div></div>
+      <div class="stat"><div class="v">6</div><div class="l">كرات ذهبية مع البرسا</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="club-tag">🔵🔴 باريس سان جيرمان</div>
+    <div class="years">2021 — 2023</div>
+    <h2>المغامرة <span class="gold">الفرنسية</span></h2>
+    <p class="sub">بعد 21 عام فبرشلونة، مشا لباريس… وربح الدوري مرتين ووصل لنهائي كأس العالم 2022 وهو لاعب PSG</p>
+    <div class="stats-row">
+      <div class="stat"><div class="v">32</div><div class="l">هدفاً في 75 مباراة</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">دوري فرنسي</div></div>
+      <div class="stat"><div class="v">35</div><div class="l">تمريرة حاسمة فموسم أخير</div></div>
+    </ stats-row>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="club-tag">🌸 إنتر ميامي</div>
+    <div class="years">2023 — الآن</div>
+    <h2>قائد <span class="gold">العالمي</span></h2>
+    <p class="sub">رح لأمريكا وقلب الكرة هناك فأول موسم — ربح أول لقب فتاريخ النادي وولى الدوري الأمريكي منارة عالمية</p>
+    <div class="stats-row">
+      <div class="stat"><div class="v">🏆</div><div class="l">كأس الدوري 2023 (أول لقب فتاريخ النادي)</div></div>
+      <div class="stat"><div class="v">🏆</div><div class="l">درع المشجعين div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="flag">🇦🇷</div>
+    <div class="kicker">المنتخب الوطني</div>
+    <h2>تاج <span class="blue">الكأس</span> — قمة المجد</h2>
+    <p class="sub">بعد سنين من الانتظار، رفع كأس العالم 2022 فقطر وخلّى العالم كامل تشهد أعظم نهائي فالتاريخ</p>
+    <div class="stats-row">
+      <div class="stat"><div class="v">191</div><div class="l">مباراة دولية (رقم قياسي أمريكي جنوبي)</div></div>
+      <div class="stat"><div class="v">112</div><div class="l">هدفاً دولياً</div></div>
+      <div class="stat"><div class="v">🏆</div><div class="l">كأس العالم 2022</div></div>
+      <div class="stat"><div class="v">🏆</div><div class="l">كوبا أمريكا 2021 + 2024</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">الأرقام لا تكذب</div>
+    <h2>أرقام <span class="gold">خارقة</span> فالتاريخ</h2>
+    <div class="stats-row">
+      <div class="stat"><div class="v" data-count="875">0</div><div class="l">هدف فمسيرته الكاملة</div></div>
+      <div class="stat"><div JS>0</div><div class="l">كرات ذهبية (رقم قياسي عالمي)</div></div>
+      <div class="stat"><div class="v" data-count="400">0</div><div class="l">تمريرة حاسمة (أكثر من أي لاعب)</div></div>
+      <div class="stat"><div class="v" data-count="57">0</div><div class="l">هاتريك</div></div>
+      <div class="stat"><div class="v" data-count="46">0</div><div class="l">بطولة رسمية</div></div>
+    </div>
+    <p class="sub" style="margin-top:26px">🎯 أكثر لاعب فاز بالكرة الذهبية • أكثر لاعب سجل فـ لاليغا</p>
+  </section>
+
+  <slide class="slide">
+    <div class="kicker">الإنجازات الفردية</div>
+    <h2>خزانة <span class="blue">مليانة</span></h2>
+    <ul class="list">
+      <li>🥇 <b>8 كرات ذهبية</b> — أكثر من أي لاعب فالتاريخ</li>
+      <li>🌍 <b>أفضل لاعب فالعالم (FIFA):</b> 8 مرات</li>
+      <li>👟 <b>الحذاء الذهبي الأوروبي:</b> 6 مرات</li>
+      <li>🏆 <b>أفضل لاعب فكأس العالم 2014 و2022</b> — الأول اللي ربحها مرتين</li>
+      <li>👑 <b>هداف دوري أبطال أوروبا:</b> 6 مرات</li>
+    </ul>
+  </slide>
+
+  <section class="slide">
+    <div class="kicker">المنافسة الخالدة</div>
+    <h2>ميسي <span class="gold">×</span> رونالدو</h2>
+    <p class="sub">15 عام من المنافسة اللي رفعت كرة القدم لمستوى جديد — جوج أساطير كيكملو بعضهم فتاريخ اللعبة</p>
+    <div class="stats-row">
+      <div class="stat"><div class="v">875+</div><div class="l">هدف ميسي</div></div>
+      <div class="stat"><div class="v">965+</div><div class="l">هدف رونالدو</div></div>
+      <div class="stat"><div class="v">8</div><div class="l">كرات ذهبية لميسي</div></div>
+      side
+      <div class="stat"><div class="v">5</div><div class="l">كرات ذهبية لرونالدو</div></div>
+    </div>
+    <p class="sub" style="margin-top:22px">🤝 تلاقاو فـ 36 مباراة رسمية — والكرة هي اللي ربحت من هاد التنافس</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">الخاتمة</div>
+    </ stats-row>
+    <p class="quote">"كنت كنلعب على الحب ديال اللعبة… والباقي جا بوحدو"</p>
+    <div class="quote-author">— ليونيل ميسي ⚽</div>
+    <p class="sub" style="margin-top:30px">من ولد صغير كان محتاج علاج فالهرمونات… لأعظم لاعب رفع كأس العالم 🐐💙</p>
+    <button class="start-btn" onclick="goTo(0)">↺ عاود العرض</button>
+  </section>
+
+</div>
+
+<div class="hint">استعمل الأسهم ⬅️➡️ ولا السحب بالإصبع للتنقل</div>
+<div class="nav">
+  <button class="nav-btn" onclick="prev()" aria-label="الشريحة السابقة">→</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" onclick="next()" aria-label="الشريحة التالية">←</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
