@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرحبا يعقوب 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --blue-glow: rgba(59, 130, 246, 0.45);
+    --bg: #050507;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: #e8eefc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ===== خلفية متحركة ===== */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    z-index: 0;
+    animation: float 12s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #1d4ed8, transparent 70%);
+    top: -120px; right: -100px;
+  }
+  .orb-2 {
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, #0ea5e9, transparent 70%);
+    bottom: -100px; left: -80px;
+    animation-delay: -6s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(40px) scale(1.08); }
+  }
+
+  /* شبكة خفيفة */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* ===== البطاقة الرئيسية ===== */
+  .card {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 620px;
+    width: calc(100% - 40px);
+    background: rgba(10, 14, 26, 0.72);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 28px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      0 0 60px var(--blue-glow),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    animation: cardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(36px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue-light);
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    padding: 7px 18px;
+    border-radius: 100px;
+    margin-bottom: 26px;
+  }
+  .badge .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    box-shadow: 0 0 10px var(--blue-light);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    background: linear-gradient(120deg, #ffffff 20%, var(--blue-light) 55%, #2563eb 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(59,130,246,0.35));
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3.5vw, 1.2rem);
+    color: #9db4dd;
+    font-weight: 400;
+    margin-bottom: 34px;
+    line-height: 1.9;
+  }
+
+  .divider {
+    width: 90px;
+    height: 3px;
+    margin: 0 auto 34px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    animation: glowLine 2.4s ease-in-out infinite;
+  }
+  @keyframes glowLine {
+    0%, 100% { opacity: 0.5; width: 70px; }
+    50% { opacity: 1; width: 110px; }
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 46px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #3b82f6 55%, #0ea5e9);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(37, 99, 235, 0.65);
+  }
+  .btn:active { transform: translateY(-1px); }
+
+  .footer-note {
+    margin-top: 30px;
+    font-size: 0.82rem;
+    color: #5f7396;
+  }
+
+  /* ظهور تدريجي للعناصر */
+  .fade-item { animation: fadeUp 0.8s ease both; }
+  .fade-item:nth-child(2) { animation-delay: 0.15s; }
+  .fade-item:nth-child(3) { animation-delay: 0.3s; }
+  .fade-item:nth-child(4) { animation-delay: 0.45s; }
+  .fade-item:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 46px 24px; border-radius: 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-bg"></div>
+
+  <main class="card">
+    <div class="badge fade-item"><span class="dot"></span> أهلا وسهلا</div>
+    <h1 class="fade-item">مرحبا يعقوب 💙</h1>
+    <div class="divider fade-item"></div>
+    <p class="subtitle fade-item">هادا الموقع الترحيبي ديالك — تصميم عصري بلون أزرق على خلفية سوداء، سريع وخفيف ومتجاوب مع جميع الشاشات.</p>
+    <button class="btn fade-item" onclick="sayHi()">ابدأ ✨</button>
+    <p class="footer-note fade-item">صُنع بحب 💙 — 2026</p>
+  </main>
+
+<script>
+  function sayHi() {
+    const btn = document.querySelector('.btn');
+    btn.textContent = 'مرحبا بيك يا يعقوب! 🎉';
+    btn.style.background = 'linear-gradient(135deg, #0ea5e9, #3b82f6)';
+    setTimeout(() => { btn.textContent = 'ابدأ ✨'; }, 2200);
+  }
+</script>
+
+</body>
+</html>
