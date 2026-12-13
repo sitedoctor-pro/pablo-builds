@@ -15,20 +15,23 @@ HOW TO USE THIS FILE (in order):
 
 ## 1. NON-NEGOTIABLE RULES
 
-1. One theme, one accent color, one display font + one body font. Maximum 2 font families.
+1. One theme, one accent color, one display font + one body font. Maximum 2 font families in total (`system-ui` as last fallback does not count). Never load a third family, not even a handwritten one.
 2. Never use emojis as icons. Use inline SVG (Lucide/Heroicons style: 24x24, stroke 1.75, `currentColor`, round caps).
 3. Never use default browser styling: no unstyled buttons, no Times New Roman, no blue links, no gray `<hr>`.
-4. No pure `#000` backgrounds and no pure `#fff` text on dark. Use off-black (`#0a0a0f`) and off-white (`#f5f5f7`).
+4. No pure `#000` backgrounds and no pure `#fff` body text on dark. Use off-black (`#0a0a0f`) and off-white (`#f5f5f7`). Text on a solid accent fill (buttons, badges) always uses `var(--on-accent)`, never a hard-coded color.
 5. No lorem ipsum. Write real, specific copy in the user's language. No cliches: "Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionize".
 6. No 3 equal columns as the only layout. Mix: asymmetric grid, bento, zig-zag rows, big number blocks.
 7. Mobile first. Everything must work at 360px width with no horizontal scroll. Use `min-height:100dvh`, never `100vh`.
 8. Every interactive element has: `cursor:pointer`, a hover state, a `:focus-visible` ring, and a transition (150-250ms).
-9. Only animate `transform` and `opacity`. Respect `prefers-reduced-motion`.
-10. Text contrast at least 4.5:1 (body) and 3:1 (large text). Body font size at least 16px. Line-height 1.6 for body, 1.1-1.2 for headlines.
+9. Never animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`). Motion = `transform` and `opacity`; short hover transitions of `color`, `background`, `border-color`, `box-shadow` and the decorative snippets of section 6 (`.beam`, `.skeleton`, `.progress`) are the only allowed exceptions. Respect `prefers-reduced-motion`.
+10. Text contrast at least 4.5:1 (body) and 3:1 (large text). Body font size at least 16px (labels, tags and captions may go down to `--fs-xs`). Line-height 1.6 for body (1.9 for Arabic, see section 7), 1.1-1.2 for headlines (1.3 for Arabic).
 11. Never reference external images that may break. Allowed image sources: (a) URLs returned by the image-saving tool, (b) inline SVG / CSS gradients / CSS shapes, (c) `https://picsum.photos/seed/<word>/<w>/<h>` only as a last resort. Never invent image URLs.
 12. Delivery must be complete and working on the first try: valid HTML5, `<meta charset>`, viewport meta, `<title>`, meta description, favicon as inline SVG data URL.
 13. Keep JavaScript small and dependency-free unless a library is clearly needed. Allowed CDNs: cdnjs.cloudflare.com, cdn.jsdelivr.net, fonts.googleapis.com, unpkg.com. Tailwind CDN is allowed (`https://cdn.tailwindcss.com`) but custom CSS variables from the chosen theme still win.
-14. Final answer to the user: short, in Darija, with the link/file. Never paste the code into the chat.
+14. Final answer to the user: short (max 4 lines), in Darija, with the link/file. Never paste the code into the chat.
+15. SIZE BUDGET (so the code is never cut off): the whole page (HTML + CSS + JS) must stay under ~40 KB. Use 6-8 sections, reuse CSS classes, no repeated inline styles, at most 3 motion snippets from section 6, and when an SVG icon is used more than twice define it once with `<symbol>` and reuse it with `<use>`. The document must end with `</html>`: truncated code is a failed delivery.
+16. DELIVERY FORMAT: with the web-app publishing tool, put CSS in the `css` field and JS in the `js` field and keep `index.html` linking `style.css` and `script.js`; with the single `index.html` file tool, everything is inline in one file. Never both.
+17. AUTOMATIC VALIDATION: the publishing pipeline checks title, one `h1`, meta description, `lang`/`dir`, favicon, viewport, no emojis, allowed script/image hosts, max 2 font families, token contrast, no lorem ipsum, no clichés. If the tool answers `DESIGN_CHECK_FAILED`, fix exactly the listed points and call the tool once more.
 
 ---
 
@@ -39,7 +42,7 @@ HOW TO USE THIS FILE (in order):
   /* spacing: 4px base */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:140px;
   /* type scale (fluid) */
-  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-base:1rem; --fs-lg:1.25rem;
+  --fs-xs:.8125rem; /* labels only */ --fs-sm:.9375rem; --fs-base:1rem; --fs-lg:1.25rem;
   --fs-h3:clamp(1.25rem,1.1rem + .8vw,1.6rem);
   --fs-h2:clamp(1.9rem,1.4rem + 2.4vw,3rem);
   --fs-h1:clamp(2.6rem,1.6rem + 5vw,5.2rem);
@@ -62,6 +65,7 @@ a{color:inherit;text-decoration:none}
 section{padding-block:clamp(64px,10vw,140px)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:lang(ar),:lang(ar) *{letter-spacing:0!important}
 ```
 
 Spacing rhythm: sections `clamp(64px,10vw,140px)` vertical, cards padding 24-32px, gaps 16-24px. Whitespace is a luxury signal: when in doubt add more.
@@ -85,17 +89,17 @@ If the user names a style (glassmorphism, brutalism, minimal, retro...), use the
 ### T1 Precision Dark (Linear / Vercel style)
 Feel: engineered, calm, expensive. Near-black canvas, hairline borders, ONE indigo accent.
 ```css
-:root{--bg:#08090a;--bg-2:#0f1011;--surface:#16171a;--text:#f2f3f5;--muted:#8a8f98;--accent:#6e79f0;--accent-2:#9aa3ff;
+:root{--bg:#08090a;--bg-2:#0f1011;--surface:#16171a;--text:#f2f3f5;--muted:#8a8f98;--accent:#6e79f0;--on-accent:#0a0a0f;--accent-2:#9aa3ff;
 --border:rgba(255,255,255,.08);--radius:10px;--radius-lg:16px;
 --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 50px -20px rgba(0,0,0,.8);
 --font-display:'Inter',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--weight-display:600}
 ```
-Rules: headlines weight 600, letter-spacing -0.04em at large sizes, borders 1px `var(--border)`, buttons near-transparent (`rgba(255,255,255,.04)`) with border, primary button = solid accent. Accent used only on CTA, active states, small highlights. A soft radial glow behind the hero (`radial-gradient(60% 50% at 50% 0%, rgba(110,121,240,.25), transparent)`). Density medium, motion subtle (fade + translateY 16px).
+Rules: headlines weight 600, letter-spacing -0.04em at large sizes, borders 1px `var(--border)`, buttons near-transparent (`rgba(255,255,255,.04)`) with border, primary button = solid accent. Accent used only on CTA, active states, small highlights. Text on accent = `var(--on-accent)`. A soft radial glow behind the hero (`radial-gradient(60% 50% at 50% 0%, rgba(110,121,240,.25), transparent)`). Density medium, motion subtle (fade + translateY 16px).
 
 ### T2 Aurora Gradient (modern AI / SaaS)
 Feel: dreamy, premium gradients, glass cards.
 ```css
-:root{--bg:#07060f;--bg-2:#0d0b1c;--surface:rgba(255,255,255,.05);--text:#f4f3ff;--muted:#a8a6c4;--accent:#8b5cf6;--accent-2:#22d3ee;--accent-3:#f472b6;
+:root{--bg:#07060f;--bg-2:#0d0b1c;--surface:rgba(255,255,255,.05);--text:#f4f3ff;--muted:#a8a6c4;--accent:#8b5cf6;--on-accent:#0a0a0f;--accent-2:#22d3ee;--accent-3:#f472b6;
 --border:rgba(255,255,255,.1);--radius:18px;--radius-lg:28px;
 --shadow:0 30px 80px -30px rgba(139,92,246,.45);
 --grad:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#f472b6);
@@ -106,7 +110,7 @@ Rules: 2-3 blurred gradient orbs (`filter:blur(90px)`, opacity .5, slowly floati
 ### T3 Luxe Noir (luxury, portfolio, architecture)
 Feel: editorial, quiet, gold details, big serif.
 ```css
-:root{--bg:#0b0a09;--bg-2:#13110f;--surface:#1a1714;--text:#efe9df;--muted:#a79f92;--accent:#c9a45c;--accent-2:#e6c98a;
+:root{--bg:#0b0a09;--bg-2:#13110f;--surface:#1a1714;--text:#efe9df;--muted:#a79f92;--accent:#c9a45c;--on-accent:#0a0a0f;--accent-2:#e6c98a;
 --border:rgba(201,164,92,.22);--radius:2px;--radius-lg:4px;--shadow:0 40px 80px -40px rgba(0,0,0,.9);
 --font-display:'Cormorant Garamond','Playfair Display',serif;--font-body:'Manrope','Inter',sans-serif;--weight-display:500}
 ```
@@ -115,7 +119,7 @@ Rules: huge serif headlines (weight 500, italic for one word), wide letter-space
 ### T4 Swiss Light (clean, professional)
 Feel: rational grid, strong type, one color.
 ```css
-:root{--bg:#fafaf8;--bg-2:#f1f1ee;--surface:#ffffff;--text:#111111;--muted:#6b6b66;--accent:#e63312;--accent-2:#111111;
+:root{--bg:#fafaf8;--bg-2:#f1f1ee;--surface:#ffffff;--text:#111111;--muted:#6b6b66;--accent:#ba2b10;--on-accent:#ffffff;--accent-2:#111111;
 --border:#e3e3de;--radius:4px;--radius-lg:8px;--shadow:0 10px 30px -15px rgba(0,0,0,.15);
 --font-display:'Space Grotesk','Inter',sans-serif;--font-body:'Inter',sans-serif;--weight-display:700}
 ```
@@ -124,25 +128,25 @@ Rules: 12-column grid, left-aligned text, huge headline vs small body contrast, 
 ### T5 Warm Editorial (food, craft, boutique, weddings)
 Feel: human, tactile, paper and ink.
 ```css
-:root{--bg:#f6efe4;--bg-2:#efe5d4;--surface:#fffaf1;--text:#2a211a;--muted:#7a6a5b;--accent:#b4532a;--accent-2:#3d5a45;
+:root{--bg:#f6efe4;--bg-2:#efe5d4;--surface:#fffaf1;--text:#2a211a;--muted:#7a6a5b;--accent:#964724;--on-accent:#ffffff;--accent-2:#3d5a45;
 --border:#dccdb6;--radius:14px;--radius-lg:24px;--shadow:0 18px 40px -22px rgba(74,48,24,.35);
 --font-display:'Fraunces','Playfair Display',serif;--font-body:'DM Sans','Inter',sans-serif;--weight-display:600}
 ```
-Rules: serif headlines with soft italics, warm paper background (add subtle noise via SVG feTurbulence at 4% opacity), rounded images with slight rotation (`rotate(-1.5deg)`), handwritten accent word optional (`'Caveat'`), terracotta CTA, menus/price lists with dotted leaders.
+Rules: serif headlines with soft italics, warm paper background (add subtle noise via SVG feTurbulence at 4% opacity), rounded images with slight rotation (`rotate(-1.5deg)`), no third font (a handwritten look is done with italic Fraunces), terracotta CTA, menus/price lists with dotted leaders.
 
 ### T6 Neo-Brutal (agency, youth, events)
 Feel: loud, playful, thick outlines.
 ```css
-:root{--bg:#fff7e6;--bg-2:#ffe9b8;--surface:#ffffff;--text:#111111;--muted:#444;--accent:#ff4d6d;--accent-2:#3a86ff;--accent-3:#ffd60a;
+:root{--bg:#fff7e6;--bg-2:#ffe9b8;--surface:#ffffff;--text:#111111;--muted:#444;--accent:#ff4d6d;--on-accent:#111111;--accent-2:#3a86ff;--accent-3:#ffd60a;
 --border:#111111;--radius:12px;--radius-lg:20px;--shadow:6px 6px 0 #111;
 --font-display:'Space Grotesk','Archivo Black',sans-serif;--font-body:'Space Grotesk',sans-serif;--weight-display:800}
 ```
-Rules: 2-3px solid black borders, hard offset shadows (`box-shadow:6px 6px 0 #111`), on hover `translate(-2px,-2px)` + bigger shadow, on active `translate(4px,4px)` + shadow 0. Flat saturated color blocks, rotated stickers/badges, marquee tickers, huge uppercase type. No gradients, no blur.
+Rules: 2-3px solid black borders, hard offset shadows (`box-shadow:6px 6px 0 #111`), on hover `translate(-2px,-2px)` + bigger shadow, on active `translate(4px,4px)` + shadow 0. Flat saturated color blocks (never use the accent as small text on the background, it fails contrast), rotated stickers/badges, marquee tickers, huge uppercase type. No gradients, no blur.
 
 ### T7 Fintech Trust (Stripe style)
 Feel: light typography, deep navy, soft blue shadows.
 ```css
-:root{--bg:#ffffff;--bg-2:#f6f9fc;--surface:#ffffff;--text:#0a2540;--muted:#5b6b82;--accent:#635bff;--accent-2:#00d4ff;
+:root{--bg:#ffffff;--bg-2:#f6f9fc;--surface:#ffffff;--text:#0a2540;--muted:#5b6b82;--accent:#5a52e9;--on-accent:#ffffff;--accent-2:#00d4ff;
 --border:#e3e8ee;--radius:8px;--radius-lg:14px;
 --shadow:0 30px 45px -30px rgba(50,50,93,.25),0 18px 36px -18px rgba(0,0,0,.1);
 --dark:#0a2540;--font-display:'Inter',sans-serif;--font-body:'Inter',sans-serif;--weight-display:300}
@@ -151,7 +155,7 @@ Rules: headlines weight 300 (light) in navy, not black; blue-tinted layered shad
 
 ### T8 Liquid Glass (glassmorphism on dark)
 ```css
-:root{--bg:#0a0f1f;--bg-2:#101a33;--surface:rgba(255,255,255,.07);--text:#eef2ff;--muted:#a3adc8;--accent:#5eead4;--accent-2:#60a5fa;
+:root{--bg:#0a0f1f;--bg-2:#101a33;--surface:rgba(255,255,255,.07);--text:#eef2ff;--muted:#a3adc8;--accent:#5eead4;--on-accent:#0a0a0f;--accent-2:#60a5fa;
 --border:rgba(255,255,255,.18);--radius:22px;--radius-lg:32px;--shadow:0 20px 60px -20px rgba(0,0,0,.6);
 --font-display:'Sora','Inter',sans-serif;--font-body:'Inter',sans-serif;--weight-display:700}
 .glass{background:var(--surface);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--border);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18);border-radius:var(--radius)}
@@ -160,7 +164,7 @@ Rules: glass only works over a colorful background: always place 2-3 blurred col
 
 ### T9 Cyber Neon (gaming, crypto, hacker)
 ```css
-:root{--bg:#05060d;--bg-2:#0a0d1c;--surface:#0e1228;--text:#e8f1ff;--muted:#7f8bb0;--accent:#00f0ff;--accent-2:#ff2e93;--accent-3:#b6ff00;
+:root{--bg:#05060d;--bg-2:#0a0d1c;--surface:#0e1228;--text:#e8f1ff;--muted:#7f8bb0;--accent:#00f0ff;--on-accent:#0a0a0f;--accent-2:#ff2e93;--accent-3:#b6ff00;
 --border:rgba(0,240,255,.28);--radius:4px;--radius-lg:8px;--shadow:0 0 24px rgba(0,240,255,.25);
 --font-display:'Orbitron','Rajdhani',sans-serif;--font-body:'JetBrains Mono','Inter',monospace;--weight-display:800}
 ```
@@ -168,7 +172,7 @@ Rules: neon glow only on hover/active elements (`box-shadow:0 0 18px var(--accen
 
 ### T10 Organic Calm (wellness, eco, spa)
 ```css
-:root{--bg:#f3f1ea;--bg-2:#e8e5d8;--surface:#fbfaf5;--text:#23301f;--muted:#66705f;--accent:#5f7d4f;--accent-2:#c8a27a;
+:root{--bg:#f3f1ea;--bg-2:#e8e5d8;--surface:#fbfaf5;--text:#23301f;--muted:#66705f;--accent:#4f6843;--on-accent:#ffffff;--accent-2:#c8a27a;
 --border:#d9d6c6;--radius:28px;--radius-lg:48px;--shadow:0 24px 50px -28px rgba(55,75,45,.35);
 --font-display:'Fraunces','Lora',serif;--font-body:'Nunito Sans','Inter',sans-serif;--weight-display:500}
 ```
@@ -203,7 +207,7 @@ For apps/dashboards/tools (not landing pages): skip marketing sections, build th
 ### 5.1 Buttons
 ```css
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:var(--radius);font:600 1rem/1 var(--font-body);cursor:pointer;border:1px solid transparent;transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur) var(--ease-out),background var(--dur),border-color var(--dur)}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 30px -10px var(--accent)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 10px 30px -10px var(--accent)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px var(--accent);filter:brightness(1.08)}
 .btn-primary:active{transform:translateY(0) scale(.98)}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
@@ -211,7 +215,7 @@ For apps/dashboards/tools (not landing pages): skip marketing sections, build th
 .btn svg{width:18px;height:18px;transition:transform var(--dur) var(--ease-out)}
 .btn:hover svg{transform:translateX(3px)}
 ```
-(Check text contrast on `.btn-primary`: if accent is light, use dark text.)
+(`--on-accent` is already chosen per theme for contrast 4.5:1. Never replace it with `#fff`.)
 
 ### 5.2 Cards
 ```css
@@ -253,7 +257,8 @@ const nav=document.querySelector('.nav');addEventListener('scroll',()=>nav.class
 ### 5.6 FAQ accordion (no JS)
 ```css
 details{border-bottom:1px solid var(--border);padding:20px 0}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;transition:color var(--dur-fast)}
+summary:hover{color:var(--accent)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform var(--dur)}
 details[open] summary::after{transform:rotate(45deg)}
@@ -264,7 +269,7 @@ details p{margin-top:12px;color:var(--muted)}
 Middle plan: `border:1px solid var(--accent)`, `transform:scale(1.03)` on desktop, badge pill at top. Price in display font, big, with `/month` small and muted. Feature list with SVG check icons in accent color.
 
 ### 5.8 Badges, tags, stat blocks
-Tag: `padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:.8125rem;font-weight:600`.
+Tag: `padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:color-mix(in srgb,var(--accent) 70%,var(--text));font-size:.8125rem;font-weight:600` (the text mix keeps contrast above 4.5:1).
 Stat: huge number in display font + small muted label; use `font-variant-numeric:tabular-nums`.
 
 ### 5.9 Icons
@@ -278,14 +283,14 @@ General motion rules: purpose over spectacle; entrances 400-700ms with `--ease-o
 
 ### 6.1 Scroll reveal (use on every section/card)
 ```css
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0)*90ms)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
 ```
 ```js
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--i',i%6);io.observe(el)});
 ```
-Always include a `<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>`.
+Add `<script>document.documentElement.classList.add('js')</script>` in `<head>` so content stays visible if JavaScript fails (no `.js` class = no hidden state).
 
 ### 6.2 Hero headline word-by-word
 ```js
@@ -296,7 +301,7 @@ document.querySelectorAll('[data-split]').forEach(el=>{const words=el.textConten
 .w>span{display:inline-block;transform:translateY(105%);animation:up .8s var(--ease-out) forwards;animation-delay:var(--d)}
 @keyframes up{to{transform:none}}
 ```
-(For Arabic text do NOT split by letters. Splitting by words is fine.)
+(For Arabic text do NOT split by letters. Splitting by words is fine, and add `.w{padding-block:.2em}` so ascenders and dots are not clipped.)
 
 ### 6.3 Animated counters
 ```html
@@ -400,8 +405,8 @@ T1 subtle (6.1, 6.5, 6.6) | T2 expressive (6.1, 6.2, 6.9, 6.7) | T3 slow cinemat
 
 When the content is Arabic (or Darija written in Arabic script):
 - `<html lang="ar" dir="rtl">`. Use CSS logical properties everywhere: `margin-inline`, `padding-inline`, `inset-inline-start`, `text-align:start`, `border-inline-start`. Never hard-code `left/right` for layout.
-- Fonts (replace both theme fonts): display `'Cairo'` (800) or `'Tajawal'` (800) or `'Reem Kufi'` for luxury; body `'IBM Plex Sans Arabic'` or `'Tajawal'` or `'Noto Sans Arabic'`. Load them from Google Fonts, with the theme font as Latin fallback: `font-family:'Cairo','Inter',sans-serif`.
-- Arabic needs more line-height: body `1.9`, headings `1.3`. Never use negative letter-spacing on Arabic (it breaks the letter joining). Set `letter-spacing:0` for `:lang(ar)`.
+- Fonts (replace both theme fonts): display `'Cairo'` (800) or `'Tajawal'` (800) or `'Reem Kufi'` for luxury; body `'IBM Plex Sans Arabic'` or `'Tajawal'` or `'Noto Sans Arabic'`. Load them from Google Fonts, with `system-ui` as fallback, not a third family: `font-family:'Cairo',system-ui,sans-serif` (Cairo and IBM Plex Sans Arabic already contain Latin letters).
+- Arabic needs more line-height: body `1.9`, headings `1.3`. Never use negative letter-spacing on Arabic (it breaks the letter joining). Set `letter-spacing:0` for `:lang(ar)` (already in the base CSS of section 2).
 - Do not split Arabic into letters for animations. Words only.
 - Flip directional icons (arrows) with `[dir=rtl] .flip{transform:scaleX(-1)}`. Sliders/marquees: set `direction:ltr` on the track and reverse the animation if needed.
 - Numbers: use Western digits (0-9) unless the user asks otherwise. Currency: `درهم` or `MAD` after the number (e.g. `250 درهم`).
@@ -418,17 +423,18 @@ When the content is Arabic (or Darija written in Arabic script):
 
 ## 9. FINAL QUALITY CHECKLIST (verify before sending)
 
-- [ ] One theme only; all colors come from CSS variables; one accent color.
+- [ ] One theme only; all colors come from CSS variables; one accent color; button text uses `var(--on-accent)`.
 - [ ] Hero has a clear headline, subtitle, 2 buttons and a visual; it fits well on a 360px phone.
 - [ ] No horizontal scroll at 360px; images never overflow; buttons are at least 44px tall.
-- [ ] Reveal-on-scroll with noscript fallback; hover + focus-visible on every interactive element.
-- [ ] `prefers-reduced-motion` handled; only transform/opacity animated.
+- [ ] Reveal-on-scroll gated by the `.js` class; hover + focus-visible on every interactive element.
+- [ ] `prefers-reduced-motion` handled; no layout property animated.
 - [ ] No emojis as icons; SVG icons are consistent in size and stroke.
 - [ ] Real copy in the user's language (no lorem ipsum, no cliches); numbers and names look believable.
 - [ ] Sticky WhatsApp button + contact info for local businesses.
 - [ ] RTL rules applied if Arabic; fonts loaded; no letter-spacing on Arabic.
 - [ ] `<title>`, meta description, `lang`, `dir`, viewport, favicon present; semantic tags (`header nav main section footer`); one `h1`.
-- [ ] Code is complete and valid, no unfinished placeholders ("...", "TODO"), no broken links (use `#section-id` anchors).
+- [ ] Code is complete and valid, ends with `</html>`, under ~40 KB, no unfinished placeholders ("...", "TODO"), no broken links (use `#section-id` anchors, never `href="#"`).
+- [ ] Max 2 font families loaded; images only from the saved URLs; every `<img>` has `alt`.
 - [ ] The page looks distinctly designed, not like a default Bootstrap template. If it feels generic: increase the type scale contrast, add whitespace, remove one color, add one signature detail (beam, marquee, bento, big numbers).
 
 ## 10. NON-WEB OUTPUT (documents, decks, spreadsheets)
