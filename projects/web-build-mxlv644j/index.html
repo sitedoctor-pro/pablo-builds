@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الآلة الحاسبة 🧮</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --blue-glow: rgba(59, 130, 246, 0.45);
+    --bg: #050507;
+    --key-bg: rgba(255, 255, 255, 0.05);
+    --key-hover: rgba(255, 255, 255, 0.12);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: #e8eefc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ===== خلفية متحركة ===== */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.45;
+    z-index: 0;
+    animation: float 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #1d4ed8, transparent 70%);
+    top: -120px; right: -100px;
+  }
+  .orb-2 {
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, #0ea5e9, transparent 70%);
+    bottom: -100px; left: -80px;
+    animation-delay: -6s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(40px) scale(1.08); }
+  }
+
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+
+  /* ===== الآلة الحاسبة ===== */
+  .calc {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 380px;
+    background: rgba(10, 14, 26, 0.78);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 28px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      0 0 60px var(--blue-glow),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    padding: 24px;
+    animation: cardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(36px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .calc-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--blue-light);
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    padding: 6px 18px;
+    border-radius: 100px;
+    width: fit-content;
+    margin: 0 auto 18px;
+  }
+
+  /* الشاشة */
+  .screen {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    text-align: left;
+    direction: ltr;
+    position: relative;
+    overflow: hidden;
+  }
+  .screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(59,130,246,0.06), transparent 40%);
+    pointer-events: none;
+  }
+  .history {
+    min-height: 22px;
+    font-size: 0.95rem;
+    color: #6d84ab;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .history::-webkit-scrollbar { display: none; }
+  .result {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    text-shadow: 0 0 24px rgba(59,130,246,0.35);
+    transition: transform 0.12s ease;
+  }
+  .result::-webkit-scrollbar { display: none; }
+  .result.flash { animation: flash 0.25s ease; }
+  @keyframes flash {
+    0% { transform: scale(1.06); color: var(--blue-light); }
+    100% { transform: scale(1); }
+  }
+
+  /* الأزرار */
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .key {
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e8eefc;
+    background: var(--key-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 0;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .key:hover { background: var(--key-hover); }
+  .key:active, .key.pressed {
+    transform: scale(0.93);
+    background: var(--key-hover);
+  }
+  .key.op { color: var(--blue-light); font-size: 1.35rem; }
+  .key.fn {
+    color: #9db4dd;
+    font-size: 1.05rem;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .key.clear {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+  .key.clear:hover { background: rgba(239, 68, 68, 0.2); }
+  .key.equals {
+    background: linear-gradient(135deg, #2563eb, #3b82f6 55%, #0ea5e9);
+    border: none;
+    box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
+    color: #fff;
+    font-size: 1.4rem;
+  }
+  .key.equals:hover {
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.65);
+    background: linear-gradient(135deg, #2563eb, #3b82f6 55%, #0ea5e9);
+  }
+  .key.zero { grid-column: span 2; }
+
+  .hint {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #5f7396;
+  }
+
+  @media (max-width: 400px) {
+    .calc { padding: 18px; border-radius: 22px; }
+    .key { padding: 14px 0; font-size: 1.15rem; border-radius: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-bg"></div>
+
+  <main class="calc">
+    <div class="calc-title">🧮 الآلة الحاسبة</div>
+
+    <div class="screen">
+      <div class="history" id="history"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <div class="keys">
+      <button class="key fn clear" data-action="clear">C</button>
+      <button class="key fn" data-action="backspace">⌫</button>
+      <button class="key fn" data-action="percent">%</button>
+      <button class="key op" data-op="÷">÷</button>
+
+      <button class="key" data-num="7">7</button>
+      <button class="key" data-num="8">8</button>
+      <button class="key" data-num="9">9</button>
+      <button class="key op" data-op="×">×</button>
+
+      <button class="key" data-num="4">4</button>
+      <button class="key" data-num="5">5</button>
+      <button class="key" data-num="6">6</button>
+      <button class="key op" data-op="−">−</button>
+
+      <button class="key" data-num="1">1</button>
+      <button class="key" data-num="2">2</button>
+      <button class="key" data-num="3">3</button>
+      <button class="key op" data-op="+">+</button>
+
+      <button class="key fn" data-action="neg">±</button>
+      <button class="key" data-num="0">0</button>
+      <button class="key" data-num=".">.</button>
+      <button class="key equals" data-action="equals">=</button>
+    </div>
+
+    <p class="hint">تقدر تستعمل الكلافييطة ديال الكمبيوتر أيضاً ⌨️</p>
+  </main>
+
+<script>
+  const resultEl = document.getElementById('result');
+  const historyEl = document.getElementById('history');
+
+  let current = '0';
+  let previous = null;
+  let operator = null;
+  let justEvaluated = false;
+
+  function updateScreen() {
+    resultEl.textContent = current;
+    historyEl.textContent = previous !== null && operator
+      ? `${previous} ${operator}` : '';
+  }
+
+  function flash() {
+    resultEl.classList.remove('flash');
+    void resultEl.offsetWidth;
+    resultEl.classList.add('flash');
+  }
+
+  function inputNum(n) {
+    if (justEvaluated) { current = '0'; justEvaluated = false; }
+    if (n === '.') {
+      if (!current.includes('.')) current += '.';
+    } else {
+      current = current === '0' ? n : current + n;
+    }
+    updateScreen();
+  }
+
+  function compute(a, b, op) {
+    a = parseFloat(a); b = parseFloat(b);
+    switch (op) {
+      case '+': return a + b;
+      case '−': return a - b;
+      case '×': return a * b;
+      case '÷': return b === 0 ? NaN : a / b;
+    }
+  }
+
+  function formatNum(x) {
+    if (!isFinite(x)) return 'خطأ';
+    const rounded = Math.round(x * 1e10) / 1e10;
+    return String(rounded);
+  }
+
+  function chooseOp(op) {
+    if (justEvaluated) { justEvaluated = false; }
+    if (operator && previous !== null && !waitingForSecond) {
+      const res = compute(previous, current, operator);
+      current = formatNum(res);
+    }
+    previous = current;
+    operator = op;
+    waitingForSecond = true;
+    updateScreen();
+  }
+
+  let waitingForSecond = false;
+
+  function equals() {
+    if (operator === null || previous === null) return;
+    const res = compute(previous, current, operator);
+    historyEl.textContent = `${previous} ${operator} ${current} =`;
+    current = formatNum(res);
+    previous = null;
+    operator = null;
+    waitingForSecond = false;
+    justEvaluated = true;
+    resultEl.textContent = current;
+    flash();
+  }
+
+  function clearAll() {
+    current = '0';
+    previous = null;
+    operator = null;
+    waitingForSecond = false;
+    justEvaluated = false;
+    updateScreen();
+  }
+
+  function backspace() {
+    if (justEvaluated) { clearAll(); return; }
+    current = current.length > 1 ? current.slice(0, -1) : '0';
+    updateScreen();
+  }
+
+  function percent() {
+    current = formatNum(parseFloat(current) / 100);
+    updateScreen();
+  }
+
+  function negate() {
+    if (current !== '0') current = current.startsWith('-') ? current.slice(1) : '-' + current;
+    updateScreen();
+  }
+
+  document.querySelectorAll('.key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.num !== undefined) inputNum(btn.dataset.num);
+      else if (btn.dataset.op) chooseOp(btn.dataset.op);
+      else {
+        const a = btn.dataset.action;
+        if (a === 'clear') clearAll();
+        else if (a === 'backspace') backspace();
+        else if (a === 'percent') percent();
+        else if (a === 'neg') negate();
+        else if (a === 'equals') equals();
+      }
+    });
+  });
+
+  // دعم الكلافييطة
+  const keyMap = { '/': '÷', '*': '×', '-': '−', '+': '+' };
+  document.addEventListener('keydown', e => {
+    const k = e.key;
+    let btn = null;
+    if (/^[0-9.]$/.test(k)) btn = document.querySelector(`[data-num="${k}"]`);
+    else if (keyMap[k]) btn = document.querySelector(`[data-op="${keyMap[k]}"]`);
+    else if (k === 'Enter' || k === '=') btn = document.querySelector('[data-action="equals"]');
+    else if (k === 'Backspace') btn = document.querySelector('[data-action="backspace"]');
+    else if (k === 'Escape' || k.toLowerCase() === 'c') btn = document.querySelector('[data-action="clear"]');
+    else if (k === '%') btn = document.querySelector('[data-action="percent"]');
+    if (btn) {
+      e.preventDefault();
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 120);
+      btn.click();
+    }
+  });
+
+  updateScreen();
+</script>
+
+</body>
+</html>
