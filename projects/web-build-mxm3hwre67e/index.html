@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أخبار الذكاء الاصطناعي — عرض تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#070b18;--bg2:#0c1226;--card:#111a33;--card2:#16213e;
+  --acc:#6c5ce7;--acc2:#00d2ff;--acc3:#ff6b9d;--ok:#00e5a0;--warn:#ffb020;
+  --txt:#eef2ff;--mut:#8b93b8;--line:rgba(255,255,255,.08)
+}
+body{font-family:'Tajawal','Cairo',sans-serif;background:var(--bg);color:var(--txt);overflow:hidden;height:100vh}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bgfx::before,.bgfx::after{content:'';position:absolute;border-radius:50%;filter:blur(120px);opacity:.35}
+.bgfx::before{width:55vw;height:55vw;background:#6c5ce7;top:-20vw;right:-15vw;animation:float 14s ease-in-out infinite}
+.bgfx::after{width:45vw;height:45vw;background:#00d2ff;bottom:-18vw;left:-12vw;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
+.deck{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;border-bottom:1px solid var(--line);background:rgba(7,11,24,.6);backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem}
+.logo .dot{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hmeta{font-size:.78rem;color:var(--mut)}
+.progress{height:4px;background:rgba(255,255,255,.06)}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s cubic-bezier(.4,0,.2,1)}
+.stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 7vw;opacity:0;transform:translateX(-60px) scale(.97);transition:all .55s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow-y:auto}
+.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.slide.prev{transform:translateX(60px) scale(.97)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--acc2);background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.25);padding:6px 16px;border-radius:100px;margin-bottom:18px}
+h1{font-family:'Cairo';font-size:clamp(2rem,5.2vw,3.6rem);font-weight:900;line-height:1.25;text-align:center;background:linear-gradient(120deg,#fff 30%,#a29bfe 70%,#00d2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+h2{font-family:'Cairo';font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:900;margin-bottom:8px;text-align:center}
+.sub{color:var(--mut);font-size:clamp(.95rem,1.6vw,1.15rem);text-align:center;max-width:720px;line-height:1.8}
+.grid{display:grid;gap:16px;width:100%;max-width:1150px;margin-top:26px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default}
+.card:hover{transform:translateY(-6px);border-color:rgba(108,92,231,.55);box-shadow:0 18px 40px rgba(108,92,231,.18)}
+.card .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px;background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.3)}
+.card h3{font-family:'Cairo';font-size:1.08rem;font-weight:800;margin-bottom:8px}
+.card p{color:var(--mut);font-size:.88rem;line-height:1.75}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-bottom:10px;letter-spacing:.3px}
+.t-google{background:rgba(66,133,244,.15);color:#8ab4f8;border:1px solid rgba(66,133,244,.35)}
+.t-openai{background:rgba(0,229,160,.12);color:var(--ok);border:1px solid rgba(0,229,160,.3)}
+.t-anthropic{background:rgba(255,176,32,.12);color:var(--warn);border:1px solid rgba(255,176,32,.3)}
+.t-meta{background:rgba(255,107,157,.12);color:var(--acc3);border:1px solid rgba(255,107,157,.3)}
+.t-misc{background:rgba(162,155,254,.12);color:#a29bfe;border:1px solid rgba(162,155,254,.3)}
+.big{font-family:'Cairo';font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;background:linear-gradient(120deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.stat{text-align:center;padding:26px 14px}
+.stat .lbl{color:var(--mut);font-size:.85rem;margin-top:8px;line-height:1.6}
+footer{display:flex;align-items:center;justify-content:space-between;padding:12px 26px;border-top:1px solid var(--line);background:rgba(7,11,24,.6);backdrop-filter:blur(10px)}
+.navbtns{display:flex;gap:10px}
+.navbtns button{font-family:'Cairo';font-weight:800;font-size:.9rem;padding:10px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:all .25s}
+.navbtns button:hover{border-color:var(--acc);background:rgba(108,92,231,.15);transform:translateY(-2px)}
+.navbtns button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.counter{font-size:.85rem;color:var(--mut);font-weight:700}
+.dots{display:flex;gap:7px}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:all .3s}
+.dots span.on{background:linear-gradient(135deg,var(--acc),var(--acc2));width:26px;border-radius:100px}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--mut);background:rgba(7,11,24,.7);padding:6px 16px;border-radius:100px;border:1px solid var(--line);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@media(max-width:860px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.slide{padding:24px 6vw 60px}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="deck">
+<header>
+  <div class="logo"><span class="dot">🤖</span> أخبار الذكاء الاصطناعي</div>
+  <div class="hmeta">تحديث هاد الأسبوع • دجنبر 2026</دجنبر>
+  </div>
+</header>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="stage" id="stage">
+
+<section class="slide active">
+  <span class="kicker">⚡ عرض تفاعلي • تحديث أسبوعي</span>
+  <h1>أخبار الذكاء الاصطناعي<br>هاد الأسبوع</h1>
+  <p class="sub">جولة سريعة فأهم المستجدات: موديلات جديدة، وكلاء أذكياء، تمويلات ضخمة، وتحركات فالسلامة ديال الذكاء الاصطناعي.</p>
+  <div class="grid g3">
+    <div class="card stat"><div class="big">10+</div><div class="lbl">خبر رئيسي هاد الأسبوع</div></div>
+    <div class="card stat"><div class="big">4</div><div class="lbl">شركات كبرى: Google • OpenAI • Anthropic • Meta</div></div>
+    <div class="card stat"><div class="big">$1B+</div><div class="lbl">تمويلات معلنة فالقطاع</div></div>
+ div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">🎨 توليد الصور</span>
+  <h2>Google Nano Banana 3 و Midjourney V9</h2>
+  <p class="sub">أسبوع تاريخي لعشاق توليد وتعديل الصور — جيل جديد كامل من الموديلات.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag t-google">GOOGLE</span>
+      <div class="ic">🍌</div>
+      <h3>Nano Banana 3 — تعديل بالطبقات</h3>
+      <p>الموديل الجديد كيقسم الصورة لطبقات قابلة للتعديل: بدّل لون شي حاجة بكود لوني دقيق، ولا بدّل الخط ديال نص بلا ما تمس الباقي. خلفيات شفافة، تصدير SVG، والتعديلات كتبقى ثابتة عبر محادثات متعددة. متوفر دابا فتطبيق Gemini وGoogle Search وNotebook.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-misc">MIDJOURNEY</span>
+      <div class="ic">🖼️</div>
+      <h3>Midjourney V9</h3>
+      <p>الإصدار الجديد وصل بعد يوم واحد فقط من Nano Banana 3 — منافسة شرسة فمجال توليد الصور، بجودة وواقعية أعلى، والمجتمع ديالو بدا يشارك النتائج الأولى المثيرة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">🤖 الوكلاء الأذكياء</span>
+  <h2>عصر الوكلاء: من المساعد للمنفذ</h2>
+  <p class="sub">الشركات الكبرى كتحول الوكلاء من مجرد شات بوتات لعمالقة كيخدمو بوحدهم.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag t-google">GOOGLE</span>
+      <div class="ic">🧩</div>
+      <h3>وكيل Gemini لـ Workspace</h3>
+      <p>وكيل ذكي داخل Workspace كيقدر يشغل حتى موديلات Claude وOpenAI — خطوة جريئة نحو فتح المنصة، والوكيل كيدير المهام المكتبية بوحدو من البريد للعروض التقديمية.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-misc">CANVA</span>
+      <div class="ic">🎨</div>
+      <h3>Canva Kora — مجاني</h3>
+      <p>وكيل AI داخل المحرر: كتوصف المشروع كامل (موقع، بريزونطاسيون، منشورات سوشيال) وهو كيبنيه كامل دفعة وحدة وبنفس الستايل. متاح مجانا للتجربة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">🛡️ السلامة والتنظيم</span>
+  <h2>السلامة فالصدارة: وقفات وتحذيرات</h2>
+  <p class="sub">المختبرات الكبرى بدات كتهضر بصراحة على السرعة ديال التطور — وحتى على الوقف.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag t-anthropic">ANTHROPIC</span>
+      <div class="ic">⏸️</div>
+      <h3>Anthropic كتأجل الموديل الجديد</h3>
+      <p>الـ CEO ديال Anthropic أعلن تأجيل التدريب المسبق ديال الموديل الجديد 6 أسابيع على الأقل — قرار نادر فسباق بهذا التنافس، باش يضمنو السلامة قبل الاستمرار.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-openai">OPENAI + ANTHROPIC</span>
+      <div class="ic">🔐</div>
+      <h3>تحذير مشترك من ثغرات التشفير</h3>
+      <p>المختبرين نشرو مع بعضياتهم أن الموديلات لقاو ثغرة فتشفير المنحنيات الإهليلجية — وAnthropic منعت Claude من البحث على طرق كسر التشفير، وMicrosoft طالبت بقوانين لأخطر قدرات AI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">💰 التمويلات والاستحواذات</span>
+  <h2>المال كيدخل بقوة: مليارات على الطاولة</h2>
+  <p class="sub">أسبوع حار فالاستثمار — من أمن الوكلاء حتى تبريد مراكز البيانات.</p>
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag t-misc">FINTECH</span>
+      <div class="ic">📈</div>
+      <h3>Rogo — $400M</h3>
+      <p>شركة AI مخصصة للتمويل، جمعت 400 مليون دولار بتقييم 3.75 مليار دولار.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-misc">SECURITY</span>
+      <div class="ic">🛡️</div>
+      <h3>Runlayer — $90M</h3>
+      <p>لأمن ومراقبة وكلاء AI فالشركات — المجموع وصل 132 مليون دولار.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-misc">INFRA</span>
+      <div class="ic">❄️</div>
+      <م>
+      <h3>Karman — $320M</h3>
+      <p>تبريد مراكز البيانات بلا ماء — مشكلة كبرى مع رقائق الجيل الجديد السخونة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">🦾 الروبوتات والسيارات</span>
+  <h2>AI كينزل للشارع والمصنع</h2>
+  <p class="sub">من سيارات كتسوق بوحدها حتى روبوتات كتخدم فالمستشفيات والمصانع.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag t-misc">RIVIAN</span>
+      <div class="ic">🚗</div>
+      <h3>Rivian كتسوق بوحدها فبالو ألتو</h3>
+      <p>تجربة حية: سيارة Rivian تسوق بوحدها فشوارع بالو ألتو، مع خطط لروبوت تاكسي يطلب عبر Uber، ودمج Claude وOpenAI داخل السيارة.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-misc">ROBOTICS</span>
+      <div class="ic">🦾</div>
+      <h3>Black Forest Labs تشري Mimic Robotics</h3>
+      <p>صاحبة موديلات Flux للصور شرات شركة روبوتات من ETH Zurich بصفقة بـ 9 أرقام — قسم جديد: Black Forest Labs Robotics.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">🧠 موديلات جديدة</span>
+  <h2>موديلات وميزات جديدة هاد الأسبوع</h2>
+  <p class="sub">إصدارات كثيرة هاد الأسبوع — من Meta حتى World Labs.</p>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag t-meta">META</span>
+      <div class="ic">⚡</div>
+      <h3>Meta Muse Ember 1.1 — نص السعر</h3>
+      <p>موديل استدلالي صغير متعدد الوسائط، وصل شهر بعد 1.0 بتحسينات فالوكلاء والبرمجة، وأسعار أرخص بـ 30% ($0.07/مليون توكن). متاح مجانا حتى 15 دجنبر.</p>
+    </div>
+    <div class="card">
+      <span class="tag t-misc">WORLD LABS</span>
+      <div class="ic">🌍</div>
+      <h3>World Labs Atlas — تقرير تقني</h3>
+      <p>فريق Fei-Fei Li نشر التقرير التقني الكامل ديال Atlas — موديل 3D كيبني عالم كامل من صورة وحدة ولا نص، مع وعد بمصدر مفتوح فـ 2027.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker">📌 الخلاصة</span>
+  <h2>شنو خاصك تحفظ من هاد الأسبوع؟</h2>
+  <p class="sub">ثلاث نقاط رئيسية تلخص الأجواء ديال الذكاء الاصطناعي دابا.</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="ic">🚀</div>
+      <h3>السرعة كتزيد</h3>
+      <p>Google DeepMind هضرت على التحسين الذاتي التكراري (RSI) — AI كيعاون فتطوير AI. الموديلات الجديدة كتخرج كل أسبوع.</p>
+    </div>
+    <div class="card">
+      <div class="ic">🛡️</div>
+      <h3>السلامة فالصدارة</h3>
+      <p>Anthropic أجلت موديل، OpenAI وAnthropic حذرو من ثغرات التشفير، وMicrosoft طالبت بقوانين — الصناعة كتبدا تأخذ الحذر بجدية.</p>
+    </div>
+    <div class="div">
+      <div class="ic">💰</div>
+      <h3>المال كيدخل بقوة</h3>
+      <p>مليارات الدولارات كتصب فالقطاع: من أمن الوكلاء حتى تبريد مراكز البيانات — السوق كيتوقع نمو كبير.</p>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:24px">✨ صُنع بواسطة Pablo — تحديث أسبوعي لأخبار الذكاء الاصطناعي</p>
+</section>
+
+</div>
+<footer>
+  <div class="counter" id="counter">1 / 8</div>
+  <div class="dots" id="dots"></div>
+  <div class="navbtns">
+    <button id="prevBtn">→ السابق</button>
+    <button id="nextBtn">التالي ←</button>
+  </div>
+</footer>
+</div>
+<div class="hint">💡 استعمل الأسهم ⬅️➡️ ولا السحب فالشاشة</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const bar=document.getElementById('bar'),counter=document.getElementById('counter'),dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('span');d.onclick=()=>go(i);dots.appendChild(d)});
+function render(){
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.toggle('prev',i<cur)});
+  bar.style.width=((cur+1)/slides.length*100)+'%';
+  counter.textContent=(cur+1)+' / '+slides.length;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===last();
+}
+const last=()=>slides.length-1;
+function go(i){cur=Math.max(0,Math.min(last(),i));render()}
+document.getElementById('nextBtn').onclick=()=>go(cur+1);
+document.getElementById('prevBtn').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowRight'||e.key==='PageUp')go(cur-1);
+  if(e.key==='Home')go(0);if(e.key==='End')go(last());
+});
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx>0?1:-1))},{passive:true});
+render();
+</script>
+</body>
+</html>
