@@ -1,0 +1,19 @@
+:root{--bg:#07060f;--bg-2:#0d0b1c;--surface:rgba(255,255,255,.05);--text:#f4f3ff;--muted:#a8a6c4;--accent:#8b5cf6;--accent-2:#22d3ee;--btn:#7c3aed;--on-btn:#fff;--border:rgba(255,255,255,.1);--radius:18px;--radius-lg:28px;--shadow:0 30px 80px -30px rgba(139,92,246,.45);--grad:linear-gradient(120deg,#8b5cf6,#22d3ee 55%,#f472b6);--font-display:'Readex Pro',sans-serif;--font-body:'Readex Pro',sans-serif;--weight-display:700;--x:-1}
+[dir=ltr]{--x:1}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;font-family:var(--font-body);font-size:1.0625rem;line-height:1.9;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow:hidden}
+.presentation{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;opacity:0;visibility:hidden;transform:scale(0.95);transition:all .5s cubic-bezier(.22,1,.36,1);z-index:1}
+.slide.active{opacity:1;visibility:visible;transform:scale(1);z-index:2}
+.slide-content{width:min(100%, 900px);background:var(--surface);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:48px;box-shadow:var(--shadow)}
+h1{font-size:clamp(2.2rem, 3vw, 3.5rem);font-weight:700;margin-bottom:16px;background:var(--grad);-webkit-background-clip:text;color:transparent}
+h2{font-size:clamp(1.8rem, 2.5vw, 2.5rem);font-weight:700;margin-bottom:24px;color:var(--text)}
+ul{margin:0;padding-inline-start:24px;display:grid;gap:16px}
+li{font-size:1.2rem;color:var(--muted);line-height:1.6}
+li strong{color:var(--text)}
+.controls{position:fixed;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:16px;z-index:10}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 24px;border-radius:999px;font:700 1rem var(--font-body);cursor:pointer;border:1px solid var(--border);background:var(--btn);color:var(--on-btn);box-shadow:0 10px 30px -12px var(--accent);transition:transform .16s}
+.btn:active{transform:scale(.95)}
+.btn-ghost{background:var(--surface);color:var(--text)}
+.slide-counter{position:fixed;top:24px;inset-inline-end:32px;background:var(--surface);border:1px solid var(--border);padding:8px 16px;border-radius:999px;font-size:0.9rem;font-weight:700;z-index:10}
