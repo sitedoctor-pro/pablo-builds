@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عرض تقديمي: مسيرة الأسطورة كريستيانو رونالدو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="slide-counter"><span id="current">1</span> / <span id="total">5</span></div>
+
+<div class="presentation">
+  <!-- Slide 1 -->
+  <div class="slide active" data-slide="1">
+    <div class="slide-content" style="text-align: center;">
+      <h1>كريستيانو رونالدو</h1>
+      <p style="font-size: 1.4rem; color: var(--muted); margin-bottom: 24px;">رحلة الأسطورة من ماديرا إلى قمة العالم</p>
+      <div style="font-size: 1.1rem; color: var(--accent);">عرض تقديمي رسمي لتوثيق المسيرة الكروية</div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" data-slide="2">
+    <div class="slide-content">
+      <h2>البدايات والبروز (2002 - 2009)</h2>
+      <ul>
+        <li><strong>سبورتينغ لشبونة:</strong> المحطة الأولى والانطلاقة الحقيقية في الاحتراف (2002-2003).</li>
+        <li><strong>مانشستر يونايتد (الفترة الأولى):</strong> تحت إشراف السير أليكس فيرغسون (2003-2009).</li>
+        <li><strong>التتويج العالمي:</strong> حصد أول كرة ذهبية (Ballon d'Or) ودوري أبطال أوروبا سنة 2008.</li>
+        <li><strong>الأرقام:</strong> 292 مباراة، 118 هدفاً، و9 ألقاب جماعية كبرى.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" data-slide="3">
+    <div class="slide-content">
+      <h2>العصر الذهبي مع ريال مدريد (2009 - 2018)</h2>
+      <ul>
+        <li><strong>الهداف التاريخي:</strong> تسجيل 450 هدفاً في 438 مباراة فقط مع النادي الملكي.</li>
+        <li><strong>دوري أبطال أوروبا:</strong> تحقيق 4 ألقاب كبرى (بينها ثلاثية تاريخية متتالية).</li>
+        <li><strong>الجوائز الفردية:</strong> الهيمنة على جوائز الأفضل في العالم والكرات الذهبية المتتالية.</li>
+        <li><strong>الإنجازات:</strong> 15 لقباً تاريخياً رسمياً بقميص الميرينغي.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" data-slide="4">
+    <div class="slide-content">
+      <h2>يوفنتوس، العودة للمان يونايتد، والنصر (2018 - الحاضر)</h2>
+      <ul>
+        <li><strong>يوفنتوس الإيطالي:</strong> تجاوز حاجز 100 هدف والتتويج بألقاب الكالتشيو (2018-2021).</li>
+        <li><strong>العودة لمانشستر يونايتد:</strong> تصدر هدافي الفريق بموسم 2021-2022.</li>
+        <li><strong>النصر السعودي:</strong> قيادة الثورة الكروية في آسيا وتحطيم الأرقام القياسية كأعلى هداف سنوي.</li>
+        <li><strong>الإجمالي العام:</strong> أكثر من 985 هدفاً رسمياً في مسيرة تاريخية مذهلة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide" data-slide="5">
+    <div class="slide-content">
+      <h2>إنجازات المنتخب البرتغالي والخاتمة</h2>
+      <ul>
+        <li><strong>يورو 2016:</strong> التتويج التاريخي الأول للبرتغال ببطولة أمم أوروبا.</li>
+        <li><strong>دوري الأمم الأوروبية:</strong> إضافة لقب قاري ثانٍ سنة 2019.</li>
+        <li><strong>الهداف التاريخي للمنتخبات:</strong> أكثر لاعب تسجيلاً للأهداف الدولية في تاريخ كرة القدم.</li>
+        <li><strong>الخلاصة:</strong> إرث رياضي خالد يخلد اسم رونالدو كأعظم رياضي في تاريخ المستديرة.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn btn-ghost" id="prev">السابق</button>
+  <button class="btn" id="next">التالي</button>
+</div>
+
+<script>
+let currentSlide = 1;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+document.getElementById('total').textContent = totalSlides;
+
+function showSlide(n) {
+  slides.forEach(s => s.classList.remove('active'));
+  if (n > totalSlides) currentSlide = 1;
+  if (n < 1) currentSlide = totalSlides;
+  document.querySelector(`[data-slide="${currentSlide}"]`).classList.add('active');
+  document.getElementById('current').textContent = currentSlide;
+}
+
+document.getElementById('next').onclick = () => { currentSlide++; showSlide(currentSlide); };
+document.getElementById('prev').onclick = () => { currentSlide--; showSlide(currentSlide); };
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { currentSlide++; showSlide(currentSlide); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { currentSlide--; showSlide(currentSlide); }
+});
+</script>
+</body>
+</html>
