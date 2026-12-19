@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="عرض شامل لمسيرة كريستيانو رونالدو: إحصائيات، إنجازات، وأرقام قياسية في كرة القدم.">
+  <meta name="theme-color" content="#08090a">
+  <meta property="og:locale" content="ar_MA">
+  <meta property="og:title" content="مسيرة رونالدو: أسطورة كرة القدم">
+  <meta property="og:description" content="اكتشف إحصائيات وإنجازات كريستيانو رونالدو الكاملة في مسيرته الاحترافية.">
+  <meta property="og:type" content="website">
+  <title>مسيرة رونالدو: أسطورة كرة القدم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+      --fs-sm: .9375rem; --fs-base: 1rem; --fs-lg: 1.25rem;
+      --fs-h3: clamp(1.25rem, 1.1rem + .8vw, 1.6rem);
+      --fs-h2: clamp(1.9rem, 1.4rem + 2.4vw, 3rem);
+      --fs-h1: clamp(2.4rem, 1.6rem + 4.6vw, 4.8rem);
+      --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+      --dur-fast: 160ms; --dur: 260ms; --container: 1200px; --nav-h: 68px;
+      --x: 1;
+      
+      /* T1 Precision Dark Theme */
+      --bg: #08090a; --bg-2: #0f1011; --surface: #16171a; --text: #f2f3f5; --muted: #8a8f98;
+      --accent: #6e79f0; --accent-2: #9aa3ff; --btn: #5560e8; --on-btn: #fff;
+      --border: rgba(255, 255, 255, .08); --radius: 10px; --radius-lg: 16px;
+      --shadow: 0 20px 50px -20px rgba(0, 0, 0, .8);
+      --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      --font-body: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      --weight-display: 700;
+      color-scheme: dark;
+    }
+    
+    [dir=rtl] { --x: -1; }
+    
+    *, *::before, *::after { box-sizing: border-box; }
+    html { 
+      scroll-behavior: smooth; 
+      scroll-padding-top: calc(var(--nav-h) + 12px);
+      -webkit-text-size-adjust: 100%;
+    }
+    body { 
+      margin: 0; 
+      min-height: 100dvh; 
+      overflow-x: clip; 
+      font-family: var(--font-body); 
+      font-size: var(--fs-base); 
+      line-height: 1.9; 
+      color: var(--text); 
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased; 
+      text-rendering: optimizeLegibility; 
+      overflow-wrap: break-word;
+    }
+    
+    :lang(ar) { letter-spacing: 0 !important; word-spacing: .05em; hyphens: none; font-synthesis: none; }
+    html:lang(ar) { --fs-base: 1.0625rem; --fs-sm: 1rem; --fs-lg: 1.3rem; }
+    html:lang(ar) body { line-height: 1.9; }
+    html:lang(ar) :is(h1, h2, h3) { line-height: 1.35; }
+    html:lang(ar) p { max-width: 60ch; }
+    
+    img, svg, video { max-width: 100%; display: block; }
+    h1, h2, h3 { 
+      font-family: var(--font-display); 
+      font-weight: var(--weight-display); 
+      line-height: 1.15; 
+      margin: 0; 
+      text-wrap: balance;
+    }
+    h1 { font-size: var(--fs-h1); letter-spacing: -.03em; }
+    h2 { font-size: var(--fs-h2); letter-spacing: -.02em; }
+    h3 { font-size: var(--fs-h3); }
+    p { margin: 0; text-wrap: pretty; max-width: 68ch; }
+    .center { text-align: center; }
+    .center p { margin-inline: auto; }
+    a { color: inherit; text-decoration: none; }
+    :where(.grid > *, .flex > *) { min-width: 0; }
+    .container { width: min(100% - 2 * var(--s-5), var(--container)); margin-inline: auto; }
+    section { padding-block: clamp(64px, 10vw, 130px); scroll-margin-top: calc(var(--nav-h) + 12px); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    
+    .skip { 
+      position: absolute; 
+      inset-inline-start: var(--s-4); 
+      top: -120px; 
+      z-index: 300; 
+      padding: 12px 18px; 
+      border-radius: var(--radius); 
+      background: var(--text); 
+      color: var(--bg);
+    }
+    .skip:focus { top: var(--s-4); }
+    
+    .num { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .flip { } [dir=rtl] .flip { scale: -1 1; }
+    
+    /* Base CSS for Arabic */
+    html:lang(ar) { --fs-base: 1.0625rem; --fs-sm: 1rem; --fs-lg: 1.3rem; }
+    
+    /* Navbar */
+    .nav { 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; 
+      border-bottom: 1px solid transparent; 
+      transition: border-color var(--dur);
+    }
+    .nav::before { 
+      content: ""; 
+      position: absolute; 
+      inset: 0; 
+      z-index: -1; 
+      background: color-mix(in srgb, var(--bg) 82%, transparent); 
+      backdrop-filter: blur(14px); 
+      opacity: 0; 
+      transition: opacity var(--dur);
+    }
+    .nav.scrolled { border-color: var(--border); }
+    .nav.scrolled::before { opacity: 1; }
+    .nav-in { 
+      display: flex; 
+      align-items: center; 
+      gap: var(--s-5); 
+      min-height: var(--nav-h);
+    }
+    .brand { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      font-weight: 700; 
+      font-size: var(--fs-lg);
+    }
+    .menu { 
+      display: flex; 
+      gap: var(--s-5); 
+      margin-inline-start: auto;
+    }
+    .menu a { 
+      padding: 10px 4px; 
+      color: var(--muted); 
+      transition: color var(--dur-fast);
+    }
+    .menu a:hover, .menu a[aria-current] { color: var(--text); }
+    .burger { 
+      display: none; 
+      margin-inline-start: auto; 
+      width: 44px; 
+      height: 44px; 
+      place-items: center; 
+      border: 1px solid var(--border); 
+      border-radius: var(--radius); 
+      background: transparent; 
+      color: var(--text); 
+      cursor: pointer;
+    }
+    
+    /* Buttons */
+    .btn { 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 10px; 
+      padding: 14px 26px; 
+      min-height: 48px; 
+      border-radius: var(--radius); 
+      font: 600 var(--fs-base)/1.2 var(--font-body); 
+      cursor: pointer; 
+      border: 1px solid transparent; 
+      transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur) var(--ease-out), background var(--dur), border-color var(--dur);
+    }
+    .btn-primary { 
+      background: var(--btn); 
+      color: var(--on-btn); 
+      box-shadow: 0 10px 30px -12px var(--accent);
+    }
+    .btn-ghost { 
+      background: transparent; 
+      color: var(--text); 
+      border-color: var(--border);
+    }
+    .btn:active { transform: scale(.98); }
+    .btn svg { width: 18px; height: 18px; flex: none; transition: transform var(--dur) var(--ease-out); }
+    @media (hover: hover) { 
+      .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+      .btn-ghost:hover { background: var(--surface); border-color: var(--muted); }
+      .btn:hover svg { transform: translateX(calc(var(--x) * 3px)); }
+    }
+    
+    /* Hero Section */
+    .hero { 
+      min-height: min(100dvh, 860px); 
+      display: flex; 
+      align-items: center; 
+      position: relative; 
+      overflow: hidden; 
+      background: radial-gradient(60% 50% at 50% 0%, rgba(110, 121, 240, .25), transparent);
+    }
+    .hero-in { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: var(--s-8); 
+      align-items: center; 
+      width: 100%;
+    }
+    .hero-text { 
+      text-align: start; 
+      z-index: 1;
+    }
+    .hero-text h1 { 
+      margin-bottom: var(--s-4); 
+      color: var(--text);
+    }
+    .hero-text p { 
+      margin-bottom: var(--s-6); 
+      color: var(--muted); 
+      font-size: var(--fs-lg);
+    }
+    .hero-buttons { 
+      display: flex; 
+      gap: var(--s-4); 
+      flex-wrap: wrap;
+    }
+    .hero-image { 
+      position: relative; 
+      border-radius: var(--radius-lg); 
+      overflow: hidden; 
+      aspect-ratio: 3/4; 
+      box-shadow: var(--shadow);
+    }
+    .hero-image img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      loading: eager; 
+      fetchpriority: high;
+    }
+    
+    /* Stats Section */
+    .stats { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: var(--radius-lg); 
+      padding: var(--s-8);
+    }
+    .stats-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+      gap: var(--s-6);
+    }
+    .stat { 
+      text-align: center; 
+      padding: var(--s-4);
+    }
+    .stat-value { 
+      font-size: var(--fs-h2); 
+      font-weight: 700; 
+      color: var(--accent);
+    }
+    .stat-label { 
+      margin-top: var(--s-2); 
+      color: var(--muted); 
+      font-size: var(--fs-sm);
+    }
+    
+    /* Career Section */
+    .career { 
+      background: var(--bg-2); 
+    }
+    .career-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: var(--s-6);
+    }
+    .career-card { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: var(--radius-lg); 
+      padding: var(--s-6); 
+      transition: transform var(--dur) var(--ease-out), border-color var(--dur), box-shadow var(--dur);
+    }
+    @media (hover: hover) { 
+      .career-card:hover { 
+        transform: translateY(-4px); 
+        border-color: var(--accent); 
+        box-shadow: var(--shadow);
+      }
+    }
+    .career-card h3 { 
+      margin-bottom: var(--s-3); 
+      color: var(--accent);
+    }
+    .career-card p { 
+      color: var(--muted); 
+      font-size: var(--fs-sm);
+    }
+    
+    /* Achievements Section */
+    .achievements { 
+      text-align: center;
+    }
+    .achievements h2 { 
+      margin-bottom: var(--s-8);
+    }
+    .achievements-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: var(--s-6);
+    }
+    .achievement { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: var(--radius-lg); 
+      padding: var(--s-6);
+    }
+    .achievement h3 { 
+      margin-bottom: var(--s-3); 
+      color: var(--accent);
+    }
+    .achievement p { 
+      color: var(--muted);
+    }
+    
+    /* Final CTA */
+    .final-cta { 
+      text-align: center; 
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      padding-block: var(--s-8);
+    }
+    .final-cta h2 { 
+      margin-bottom: var(--s-6); 
+      color: var(--bg);
+    }
+    
+    /* Footer */
+    footer { 
+      background: var(--bg-2); 
+      padding-block: var(--s-8);
+      border-top: 1px solid var(--border);
+    }
+    .footer-in { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+      gap: var(--s-8);
+    }
+    .footer-col h3 { 
+      margin-bottom: var(--s-4); 
+      color: var(--text);
+    }
+    .footer-col p, .footer-col a { 
+      color: var(--muted); 
+      font-size: var(--fs-sm);
+    }
+    .footer-col a:hover { 
+      color: var(--accent);
+    }
+    .copyright { 
+      text-align: center; 
+      padding-top: var(--s-6); 
+      color: var(--muted); 
+      font-size: var(--fs-sm);
+    }
+    
+    /* Scroll Reveal */
+    .reveal { 
+      opacity: 0; 
+      transform: translateY(24px); 
+      transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); 
+      transition-delay: calc(var(--i, 0) * 90ms);
+    }
+    .reveal.in { 
+      opacity: 1; 
+      transform: none;
+    }
+    
+    /* Responsive */
+    @media (max-width: 860px) { 
+      .hero-in { 
+        grid-template-columns: 1fr; 
+        text-align: center;
+      }
+      .hero-text { 
+        text-align: center;
+      }
+      .hero-buttons { 
+        justify-content: center;
+      }
+      .burger { 
+        display: grid; 
+      }
+      .nav-cta { 
+        display: none;
+      }
+      .menu { 
+        position: fixed; 
+        inset: var(--nav-h) 0 0 0; 
+        flex-direction: column; 
+        gap: 0; 
+        padding: var(--s-5); 
+        background: var(--bg); 
+        opacity: 0; 
+        visibility: hidden; 
+        transform: translateY(-8px); 
+        transition: opacity var(--dur), transform var(--dur) var(--ease-out), visibility var(--dur);
+      }
+      .menu.open { 
+        opacity: 1; 
+        visibility: visible; 
+        transform: none;
+      }
+      .menu a { 
+        font-size: var(--fs-lg); 
+        padding: 18px 0; 
+        color: var(--text); 
+        border-bottom: 1px solid var(--border);
+      }
+    }
+    
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) { 
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
+  
+  <header class="nav" id="top">
+    <div class="container nav-in">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        رونالدو
+      </a>
+      <nav id="menu" class="menu" aria-label="القائمة الرئيسية">
+        <a href="#stats" aria-current="page">الإحصائيات</a>
+        <a href="#career">المسيرة</a>
+        <a href="#achievements">الإنجازات</a>
+      </nav>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="فتح القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-in">
+        <div class="hero-text reveal" style="--i:0">
+          <h1 id="hero-title">مسيرة <span class="hl" style="color: var(--accent);">رونالدو</span>: أسطورة كرة القدم</h1>
+          <p>اكتشف رحلة كريستيانو رونالدو من البداية حتى الآن. إحصائيات غير مسبوقة، إنجازات فريدة، وأرقام قياسية لا تنكسر.</p>
+          <div class="hero-buttons">
+            <a href="#stats" class="btn btn-primary">شوف الإحصائيات <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="#career" class="btn btn-ghost">المسيرة الكاملة</a>
+          </div>
+        </div>
+        <div class="hero-image reveal" style="--i:1">
+          <img src="https://sitedoctor-pro.github.io/pablo-builds/assets/ronaldo-celebration-mxuxr2w00.jpg" alt="كريستيانو رونالدو يحتفل بعد تسجيل هدف، لابس تريكو أحمر مع رقم 7 واسم RONALDO.">
+        </div>
+      </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section id="stats" class="stats reveal" style="--i:2" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title" class="center">إحصائيات رونالدو</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value"><span class="num">985</span>+</div>
+            <div class="stat-label">هدف في المسيرة</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="num">291</span></div>
+            <div class="stat-label">تمريرة حاسمة</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="num">1,343</span></div>
+            <div class="stat-label">مباراة</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="num">5</span></div>
+            <div class="stat-label">كرات ذهبية</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="num">5</span></div>
+            <div class="stat-label">دوريات أبطال أوروبا</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span class="num">35</span></div>
+            <div class="stat-label">بطولة جماعية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Career Section -->
+    <section id="career" class="career reveal" style="--i:3" aria-labelledby="career-title">
+      <div class="container">
+        <h2 id="career-title" class="center">المسيرة الاحترافية</h2>
+        <div class="career-grid">
+          <div class="career-card">
+            <h3>سبورتينغ ليشبوا</h3>
+            <p>بداية الرحلة. 1 بطولة مع النادي البرتغالي.</p>
+          </div>
+          <div class="career-card">
+            <h3>مانشستر يونايتد</h3>
+            <p>9 بطولات، بما في ذلك 3 دوريات إنجليزية ودوري أبطال أوروبا.</p>
+          </div>
+          <div class="career-card">
+            <h3>ريال مدريد</h3>
+            <p>15 بطولة، بما في ذلك 4 دوريات أبطال أوروبا. 450 هدف في 438 مباراة.</p>
+          </div>
+          <div class="career-card">
+            <h3>يوفنتوس</h3>
+            <p>5 بطولات، بما في ذلك 2 دوري إيطالي.</p>
+          </div>
+          <div class="career-card">
+            <h3>النصر السعودي</h3>
+            <p>2 بطولة حتى الآن. مستمر في كسر الأرقام القياسية.</p>
+          </div>
+          <div class="career-card">
+            <h3>منتخب البرتغال</h3>
+            <p>3 بطولات، بما في ذلك بطولة أمم أوروبا 2016 ودوري الأمم 2019.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements reveal" style="--i:4" aria-labelledby="achievements-title">
+      <div class="container">
+        <h2 id="achievements-title">الإنجازات الفريدة</h2>
+        <div class="achievements-grid">
+          <div class="achievement">
+            <h3>أفضل هداف في تاريخ كرة القدم</h3>
+            <p>أكثر من <span class="num">985</span> هدف في المسيرة الاحترافية.</p>
+          </div>
+          <div class="achievement">
+            <h3>أفضل هداف في دوري أبطال أوروبا</h3>
+            <p><span class="num">145</span> هدف في المسابقات الأوروبية.</p>
+          </div>
+          <div class="achievement">
+            <h3>أفضل هداف في منتخب البرتغال</h3>
+            <p>أكثر من <span class="num">140</span> هدف دولي.</p>
+          </div>
+          <div class="achievement">
+            <h3>أول لاعب يسجل 500 هدف بعد سن 30</h3>
+            <p>حقق هذا الإنجاز في فبراير 2026.</p>
+          </div>
+          <div class="achievement">
+            <h3>أول لاعب يشارك في 6 كؤوس عالم</h3>
+            <p>رونالدو وميسي هما اللاعبان الوحيدان في التاريخ الذين حققوا هذا.</p>
+          </div>
+          <div class="achievement">
+            <h3>أفضل لاعب في العالم 5 مرات</h3>
+            <p>فاز بكرة الذهب 5 مرات (2008, 2013, 2014, 2016, 2017).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="final-cta reveal" style="--i:5">
+      <div class="container">
+        <h2>استكشف أكثر عن رونالدو</h2>
+        <a href="#top" class="btn btn-primary">عُد إلى الأعلى <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 5 5 12"/></svg></a>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container footer-in">
+      <div class="footer-col">
+        <h3>رونالدو</h3>
+        <p>أسطورة كرة القدم التي لا تنكسر أرقامها القياسية.</p>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <p><a href="#stats">الإحصائيات</a></p>
+        <p><a href="#career">المسيرة</a></p>
+        <p><a href="#achievements">الإنجازات</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>اتصل بنا</h3>
+        <p><a href="https://wa.me/212600000000?text=مرحبا، أريد الاستفسار عن مسيرة رونالدو" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© <span id="year"></span> جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Scroll reveal
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { 
+        e.target.classList.add('in'); 
+        io.unobserve(e.target); 
+      }
+    }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.setProperty('--i', i % 6); 
+      io.observe(el); 
+    });
+    
+    // Navbar scroll
+    const nav = document.querySelector('.nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+    
+    // Mobile menu
+    const b = document.querySelector('.burger'), m = document.getElementById('menu');
+    const tog = o => { 
+      m.classList.toggle('open', o); 
+      b.setAttribute('aria-expanded', o); 
+      document.body.style.overflow = o ? 'hidden' : ''; 
+    };
+    b.onclick = () => tog(b.getAttribute('aria-expanded') !== 'true');
+    m.addEventListener('click', e => e.target.closest('a') && tog(false));
+    addEventListener('keydown', e => e.key === 'Escape' && tog(false));
+    matchMedia('(min-width:861px)').addEventListener('change', () => tog(false));
+  </script>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</body>
+</html>
