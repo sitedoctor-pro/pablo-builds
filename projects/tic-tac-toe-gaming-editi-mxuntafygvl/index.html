@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>لعبة إكس أو - ديزاين گيمنگ احترافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">✕</div>
+      <span>Tic Tac Toe</span>
+    </div>
+    <div style="font-size:0.9rem; color:var(--muted);">🎮 ستايل گيمنگ هادئ</div>
+  </header>
+
+  <main class="game-card">
+    <div class="mode-selector">
+      <button class="mode-btn active" id="modePvP" onclick="setMode('pvp')">👥 لاعب ضد لاعب</button>
+      <button class="mode-btn" id="modeAI" onclick="setMode('ai')">🤖 ضد الكمبيوتر</button>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-box active" id="boxX">
+        <div class="score-title">اللاعب X</div>
+        <div class="score-value" id="scoreX">0</div>
+      </div>
+      <div class="score-box" id="boxT">
+        <div class="score-title">تعادل</div>
+        <div class="score-value" id="scoreT">0</div>
+      </div>
+      <div class="score-box" id="boxO">
+        <div class="score-title" id="labelO">اللاعب O</div>
+        <div class="score-value" id="scoreO">0</div>
+      </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">دور اللاعب X</div>
+
+    <div class="board" id="board">
+      <div class="cell" onclick="cellClicked(0)"></div>
+      <div class="cell" onclick="cellClicked(1)"></div>
+      <div class="cell" onclick="cellClicked(2)"></div>
+      <div class="cell" onclick="cellClicked(3)"></div>
+      <div class="cell" onclick="cellClicked(4)"></div>
+      <div class="cell" onclick="cellClicked(5)"></div>
+      <div class="cell" onclick="cellClicked(6)"></div>
+      <div class="cell" onclick="cellClicked(7)"></div>
+      <div class="cell" onclick="cellClicked(8)"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" onclick="resetGame()">إعادة الجولة</button>
+      <button class="btn btn-ghost" onclick="resetScores()">تصفير النقاط</button>
+    </div>
+  </main>
+
+  <footer>
+    صُممت بعناية لتجربة لعب ممتعة ونظيفة ✨
+  </footer>
+</div>
+
+<div class="modal" id="winModal">
+  <div class="modal-content">
+    <h2 id="modalTitle">مبروك الفوز! 🎉</h2>
+    <p id="modalText">اللاعب X ربح الجولة.</p>
+    <button class="btn btn-primary" style="width:100%" onclick="closeModal()">لعب جولة أخرى</button>
+  </div>
+</div>
+
+<script>
+let board = ['', '', '', '', '', '', '', '', ''];
+let currentPlayer = 'X';
+let gameActive = true;
+let gameMode = 'pvp'; // 'pvp' or 'ai'
+let scores = { X: 0, O: 0, T: 0 };
+
+const winningConditions = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+  [0, 4, 8], [2, 4, 6]            // Diagonals
+];
+
+const statusEl = document.getElementById('statusBar');
+const cells = document.querySelectorAll('.cell');
+const modal = document.getElementById('winModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+
+function setMode(mode) {
+  gameMode = mode;
+  document.getElementById('modePvP').classList.toggle('active', mode === 'pvp');
+  document.getElementById('modeAI').classList.toggle('active', mode === 'ai');
+  document.getElementById('labelO').textContent = mode === 'ai' ? 'الكمبيوتر O' : 'اللاعب O';
+  resetScores();
+  resetGame();
+}
+
+function cellClicked(index) {
+  if (!gameActive || board[index] !== '') return;
+
+  makeMove(index, currentPlayer);
+
+  if (checkWin()) return;
+
+  if (gameMode === 'ai' && gameActive && currentPlayer === 'O') {
+    statusEl.textContent = 'الكمبيوتر يفكر... 🤖';
+    setTimeout(aiMove, 400);
+  }
+}
+
+function makeMove(index, player) {
+  board[index] = player;
+  cells[index].textContent = player;
+  cells[index].classList.add(player.toLowerCase());
+  
+  if (checkWinGame()) return;
+
+  if (!board.includes('')) {
+    gameActive = false;
+    scores.T++;
+    document.getElementById('scoreT').textContent = scores.T;
+    statusEl.textContent = 'تعادل!';
+    showModal('تعادل!', 'انتهت الجولة بلا فائز.');
+    return;
+  }
+
+  currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+  updateTurnUI();
+}
+
+function updateTurnUI() {
+  statusEl.textContent = gameMode === 'ai' && currentPlayer === 'O' ? 'دور الكمبيوتر 🤖' : `دور اللاعب ${currentPlayer}`;
+  document.getElementById('boxX').classList.toggle('active', currentPlayer === 'X');
+  document.getElementById('boxO').classList.toggle('active', currentPlayer === 'O');
+}
+
+function checkWinGame() {
+  for (let condition of winningConditions) {
+    let [a, b, c] = condition;
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      gameActive = false;
+      scores[board[a]]++;
+      document.getElementById(`score${board[a]}`).textContent = scores[board[a]];
+      
+      cells[a].classList.add('win');
+      cells[b].classList.add('win');
+      cells[c].classList.add('win');
+
+      let winnerName = gameMode === 'ai' && board[a] === 'O' ? 'الكمبيوتر' : `اللاعب ${board[a]}`;
+      statusEl.textContent = `فاز ${winnerName}! 🎉`;
+      showModal('مبروك الفوز! 🎉', `${winnerName} ربح الجولة بجدارة.`);
+      return true;
+    }
+  }
+  return false;
+}
+
+function checkWin() {
+  return !gameActive;
+}
+
+function aiMove() {
+  if (!gameActive) return;
+
+  // Simple AI: Try to win, block opponent, or take center/random
+  let bestMove = findBestMove();
+  if (bestMove !== -1) {
+    makeMove(bestMove, 'O');
+  }
+}
+
+function findBestMove() {
+  // 1. Can AI win?
+  for (let condition of winningConditions) {
+    let [a, b, c] = condition;
+    let vals = [board[a], board[b], board[c]];
+    if (vals.filter(v => v === 'O').length === 2 && vals.includes('')) {
+      return condition[vals.indexOf('')];
+    }
+  }
+
+  // 2. Can player win? Block!
+  for (let condition of winningConditions) {
+    let [a, b, c] = condition;
+    let vals = [board[a], board[b], board[c]];
+    if (vals.filter(v => v === 'X').length === 2 && vals.includes('')) {
+      return condition[vals.indexOf('')];
+    }
+  }
+
+  // 3. Take center if available
+  if (board[4] === '') return 4;
+
+  // 4. Random available
+  let emptyCells = board.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+  if (emptyCells.length === 0) return -1;
+  return emptyCells[Math.floor(Math.random() * emptyCells.length)];
+}
+
+function resetGame() {
+  board = ['', '', '', '', '', '', '', '', ''];
+  gameActive = true;
+  currentPlayer = 'X';
+  statusEl.textContent = 'دور اللاعب X';
+  document.getElementById('boxX').classList.add('active');
+  document.getElementById('boxO').classList.remove('active');
+  
+  cells.forEach(cell => {
+    cell.textContent = '';
+    cell.classList.remove('x', 'o', 'win');
+  });
+  modal.classList.remove('open');
+}
+
+function resetScores() {
+  scores = { X: 0, O: 0, T: 0 };
+  document.getElementById('scoreX').textContent = '0';
+  document.getElementById('scoreO').textContent = '0';
+  document.getElementById('scoreT').textContent = '0';
+}
+
+function showModal(title, text) {
+  modalTitle.textContent = title;
+  modalText.textContent = text;
+  modal.classList.add('open');
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  resetGame();
+}
+</script>
+
+</body>
+</html>
