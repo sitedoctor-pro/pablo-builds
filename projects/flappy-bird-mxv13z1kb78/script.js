@@ -1,0 +1,1 @@
+// Game logic is fully encapsulated in the HTML file for maximum performance and reliability.
