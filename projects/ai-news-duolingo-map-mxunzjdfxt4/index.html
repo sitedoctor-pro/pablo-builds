@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خريطة طريق أخبار الذكاء الاصطناعي - أسلوب دولينجو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>AI Quest - مسار الأسبوع</span>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <span id="score-val">0</span> نقطة
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="pathway-title">
+      <h1>خريطة أخبار الذكاء الاصطناعي</h1>
+      <p>اكتشف أحدث إنجازات عمالقة التكنولوجيا بطريقة تفاعلية وممتعة</p>
+    </div>
+
+    <div class="map-tree" id="map-tree">
+      <!-- Nodes will be injected by JS -->
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-title" id="modal-title">عنوان الخبر</div>
+      <div class="modal-body" id="modal-body">
+        تفاصيل الخبر...
+      </div>
+      <div id="modal-interactive"></div>
+    </div>
+  </div>
+
+  <script>
+    const nodesData = [
+      {
+        id: 1,
+        company: "Anthropic",
+        title: "إعلانات الذكاء الخارق و Claude 3.7",
+        desc: "أطلقت Anthropic تحديثات ثورية تركز على التفكير العميق والقدرات البرمجية المتقدمة، مع تحسينات هائلة في الأمان والتحكم.",
+        quiz: {
+          q: "ما هو التركيز الأساسي لتحديثات Anthropic الأخيرة؟",
+          opts: ["التفكير العميق والبرمجة المتقدمة", "توليد الصور فقط", "الواقع الافتراضي"],
+          correct: 0
+        },
+        completed: false
+      },
+      {
+        id: 2,
+        company: "OpenAI",
+        title: "إنجازات رياضية وإطلاق Skydive",
+        desc: "حققت نماذج OpenAI تفوقاً مذهلاً في حل المسائل الرياضية المعقدة، مع إطلاق مشروع Skydive لتوسيع قدرات الذكاء التوليدي.",
+        quiz: {
+          q: "في أي مجال حققت OpenAI تفوقاً خاصاً هذا الأسبوع؟",
+          opts: ["المسائل الرياضية المعقدة", "تصميم الأزياء", "الطبخ السريع"],
+          correct: 0
+        },
+        completed: false
+      },
+      {
+        id: 3,
+        company: "Google DeepMind",
+        title: "Lyria 4 و Gemini Decision 2",
+        desc: "كشفت Google عن إصدار Lyria 4 لتوليد الموسيقى الاحترافية، وتحديث Gemini Decision 2 لاتخاذ القرارات الاستراتيجية الدقيقة.",
+        quiz: {
+          q: "ما اسم نموذج توليد الموسيقى الجديد من Google؟",
+          opts: ["Lyria 4", "Sora Music", "Claude Beat"],
+          correct: 0
+        },
+        completed: false
+      },
+      {
+        id: 4,
+        company: "Meta & Microsoft",
+        title: "نماذج مفتوحة المصدر وتعاون سحابي",
+        desc: "إصدارات جديدة من النماذج المفتوحة التي تتيح للمطورين بناء تطبيقات ذكية محلية بكفاءة عالية وبدون تكاليف خيالية.",
+        quiz: {
+          q: "ما ميزة النماذج المفتوحة المصدر؟",
+          opts: ["تتيح للمطورين بناء تطبيقات محلية بكفاءة", "مغلقة ولا يمكن استخدامها", "خاصة بالرسم فقط"],
+          correct: 0
+        },
+        completed: false
+      }
+    ];
+
+    let userScore = 0;
+
+    const mapTree = document.getElementById('map-tree');
+    const modal = document.getElementById('modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalInteractive = document.getElementById('modal-interactive');
+    const scoreVal = document.getElementById('score-val');
+
+    function renderMap() {
+      mapTree.innerHTML = '';
+      nodesData.forEach((node, index) => {
+        const isUnlocked = index === 0 || nodesData[index - 1].completed;
+        const card = document.createElement('div');
+        card.className = `node-wrapper`;
+        card.innerHTML = `
+          <div class="node-card ${!isUnlocked ? 'locked' : ''}" onclick="openNode(${node.id})">
+            <div class="node-header">
+              <span class="node-company">${node.company}</span>
+              <span class="node-status" style="color: ${node.completed ? '#34d399' : (isUnlocked ? '#38bdf8' : '#94a3b8')}">
+                ${node.completed ? '✅ مكتمل' : (isUnlocked ? '🔥 متاح للعب' : '🔒 مغلق')}
+              </span>
+            </div>
+            <div class="node-title">${node.title}</div>
+            <div class="node-desc">${node.desc}</div>
+            <div class="node-footer">
+              <span style="font-size: 0.9rem; color: #c7d2fe;">اضغط للتعلم والاختبار 💡</span>
+              <button class="action-btn">${node.completed ? 'إعادة المراجعة' : 'ابدأ الدرس'}</button>
+            </div>
+          </div>
+        `;
+        mapTree.appendChild(card);
+      });
+      scoreVal.textContent = userScore;
+    }
+
+    function openNode(id) {
+      const node = nodesData.find(n => n.id === id);
+      const index = nodesData.indexOf(node);
+      const isUnlocked = index === 0 || nodesData[index - 1].completed;
+
+      if (!isUnlocked) {
+        alert('أكمل الدرس السابق أولاً لفتح هذا التحدي! 🚀');
+        return;
+      }
+
+      modalTitle.textContent = `${node.company}: ${node.title}`;
+      modalBody.innerHTML = `
+        <p style="margin-bottom: 20px;">${node.desc}</p>
+        <div class="quiz-box">
+          <div class="quiz-question">${node.quiz.q}</div>
+          <div class="quiz-options" id="quiz-opts">
+            ${node.quiz.opts.map((opt, i) => `
+              <div class="quiz-opt" onclick="checkAnswer(${node.id}, ${i}, this)">${opt}</div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      modalInteractive.innerHTML = '';
+      modal.classList.add('active');
+    }
+
+    function checkAnswer(nodeId, optIdx, el) {
+      const node = nodesData.find(n => n.id === nodeId);
+      const opts = el.parentElement.children;
+      
+      for(let opt of opts) {
+        opt.style.pointerEvents = 'none';
+      }
+
+      if(optIdx === node.quiz.correct) {
+        el.classList.add('correct');
+        if(!node.completed) {
+          node.completed = true;
+          userScore += 25;
+        }
+        setTimeout(() => {
+          closeModal();
+          renderMap();
+        }, 1200);
+      } else {
+        el.classList.add('wrong');
+        opts[node.quiz.correct].classList.add('correct');
+        setTimeout(() => {
+          closeModal();
+          renderMap();
+        }, 1800);
+      }
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    modalClose.onclick = closeModal;
+    modal.onclick = (e) => {
+      if(e.target === modal) closeModal();
+    };
+
+    renderMap();
+  </script>
+</body>
+</html>
