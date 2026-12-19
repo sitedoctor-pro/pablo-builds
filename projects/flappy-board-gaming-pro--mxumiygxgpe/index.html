@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Flappy Board Gaming Pro - v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="game-header">
+    <div class="logo-area">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      FLAPPY BOARD
+    </div>
+    <div class="scores">
+      <div class="score-box">السكور: <span id="currentScore" class="num">0</span></div>
+    </div>
+  </div>
+
+  <div class="canvas-container" id="canvasContainer">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen-overlay">
+      <h1>FLAPPY BOARD</h1>
+      <p class="subtitle">التطوير الاحترافي: اختر الشخصية وانطلق 🔥</p>
+      
+      <div class="skin-selector" id="skinSelector">
+        <div class="skin-btn active" data-color="#22d3ee" style="background:#22d3ee" title="سيان نيون"></div>
+        <div class="skin-btn" data-color="#ff2e93" style="background:#ff2e93" title="موف روز"></div>
+        <div class="skin-btn" data-color="#e3a92a" style="background:#e3a92a" title="ذهبي أسطوري"></div>
+        <div class="skin-btn" data-color="#10b981" style="background:#10b981" title="أخضر زمردي"></div>
+      </div>
+
+      <button class="btn" id="startBtn">إلعب دابا 🚀</button>
+      <div class="controls-hint">اضغط فـ الشاشة أو Space للتحليق</div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen-overlay hidden">
+      <h1>انتهت اللعبة!</h1>
+      <p class="subtitle">محاولة ناضية بزاف!</p>
+      <div class="stats-card">
+        <div class="stat-item">
+          <span class="stat-label">السكور النهائي</span>
+          <span class="stat-val" id="finalScore">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">أحسن سكور</span>
+          <span class="stat-val" id="bestScore">0</span>
+        </div>
+      </div>
+      <button class="btn" id="restartBtn">إعادة اللعب ⚡</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const startScreen = document.getElementById('startScreen');
+const gameOverScreen = document.getElementById('gameOverScreen');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const currentScoreEl = document.getElementById('currentScore');
+const finalScoreEl = document.getElementById('finalScore');
+const bestScoreEl = document.getElementById('bestScore');
+const container = document.getElementById('canvasContainer');
+const skinBtns = document.querySelectorAll('.skin-btn');
+
+let width, height;
+function resize() {
+  const rect = container.getBoundingClientRect();
+  width = rect.width;
+  height = rect.height;
+  canvas.width = width * window.devicePixelRatio;
+  canvas.height = height * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+}
+window.addEventListener('resize', resize);
+resize();
+
+let gameState = 'START';
+let score = 0;
+let bestScore = localStorage.getItem('flappy_best_v2') || 0;
+let currentSkinColor = '#22d3ee';
+
+// Skin selector logic
+skinBtns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    skinBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSkinColor = btn.dataset.color;
+  });
+});
+
+const bird = {
+  x: 80,
+  y: height / 2,
+  radius: 20,
+  velocity: 0,
+  gravity: 0.38,
+  jump: -7.5,
+  rotation: 0,
+  wingAngle: 0
+};
+
+let pipes = [];
+const pipeWidth = 64;
+const pipeGap = 160;
+const pipeSpeed = 3.4;
+let pipeSpawnTimer = 0;
+
+let particles = [];
+function addParticles(x, y, color) {
+  for (let i = 0; i < 10; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * 7,
+      vy: (Math.random() - 0.5) * 7,
+      radius: Math.random() * 3.5 + 1,
+      color: color,
+      alpha: 1,
+      decay: Math.random() * 0.025 + 0.015
+    });
+  }
+}
+
+let bgParticles = [];
+for(let i=0; i<35; i++) {
+  bgParticles.push({
+    x: Math.random() * 500,
+    y: Math.random() * 900,
+    size: Math.random() * 2 + 1,
+    speed: Math.random() * 0.6 + 0.2
+  });
+}
+
+function resetGame() {
+  bird.y = height / 2;
+  bird.velocity = 0;
+  bird.rotation = 0;
+  pipes = [];
+  score = 0;
+  currentScoreEl.textContent = score;
+  pipeSpawnTimer = 0;
+  particles = [];
+}
+
+function startGame() {
+  resetGame();
+  gameState = 'PLAYING';
+  startScreen.classList.add('hidden');
+  gameOverScreen.classList.add('hidden');
+}
+
+function gameOver() {
+  gameState = 'GAMEOVER';
+  finalScoreEl.textContent = score;
+  if(score > bestScore) {
+    bestScore = score;
+    localStorage.setItem('flappy_best_v2', bestScore);
+  }
+  bestScoreEl.textContent = bestScore;
+  gameOverScreen.classList.remove('hidden');
+  addParticles(bird.x, bird.y, '#ff2e93');
+}
+
+function handleJump(e) {
+  if(e) e.preventDefault();
+  if(gameState === 'START') {
+    startGame();
+  } else if(gameState === 'PLAYING') {
+    bird.velocity = bird.jump;
+    addParticles(bird.x, bird.y, currentSkinColor);
+  }
+}
+
+container.addEventListener('pointerdown', handleJump);
+window.addEventListener('keydown', e => {
+  if(e.code === 'Space' || e.code === 'ArrowUp') {
+    handleJump(e);
+  }
+});
+
+startBtn.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+
+function update() {
+  if (gameState !== 'PLAYING') return;
+
+  bird.velocity += bird.gravity;
+  bird.y += bird.velocity;
+
+  let targetRotation = Math.min(Math.PI / 4, Math.max(-Math.PI / 4, (bird.velocity / 12)));
+  bird.rotation += (targetRotation - bird.rotation) * 0.2;
+  bird.wingAngle += 0.25;
+
+  if (bird.y + bird.radius >= height - 45) {
+    bird.y = height - 45 - bird.radius;
+    gameOver();
+  }
+  if (bird.y - bird.radius <= 0) {
+    bird.y = bird.radius;
+    bird.velocity = 0;
+  }
+
+  pipeSpawnTimer++;
+  if (pipeSpawnTimer > 90) {
+    const minHeight = 60;
+    const maxHeight = height - pipeGap - 130;
+    const topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight;
+    
+    pipes.push({
+      x: width + 50,
+      top: topHeight,
+      bottom: height - 45 - (topHeight + pipeGap),
+      passed: false
+    });
+    pipeSpawnTimer = 0;
+  }
+
+  for (let i = pipes.length - 1; i >= 0; i--) {
+    let p = pipes[i];
+    p.x -= pipeSpeed;
+
+    if (!p.passed && p.x + pipeWidth < bird.x) {
+      score++;
+      currentScoreEl.textContent = score;
+      p.passed = true;
+    }
+
+    const hitBoxPad = 6;
+    if (
+      bird.x + bird.radius - hitBoxPad > p.x &&
+      bird.x - bird.radius + hitBoxPad < p.x + pipeWidth &&
+      (bird.y - bird.radius + hitBoxPad < p.top || bird.y + bird.radius - hitBoxPad > height - 45 - p.bottom)
+    ) {
+      gameOver();
+    }
+
+    if (p.x + pipeWidth < -50) {
+      pipes.splice(i, 1);
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    let pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.alpha -= pt.decay;
+    if (pt.alpha <= 0) particles.splice(i, 1);
+  }
+
+  bgParticles.forEach(bp => {
+    bp.y += bp.speed;
+    if(bp.y > height) bp.y = 0;
+  });
+}
+
+function draw() {
+  ctx.clearRect(0, 0, width, height);
+
+  // Background Grid
+  ctx.strokeStyle = 'rgba(34, 211, 238, 0.04)';
+  ctx.lineWidth = 1;
+  const gridSize = 40;
+  for(let x=0; x<width; x+=gridSize) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+  }
+  for(let y=0; y<height; y+=gridSize) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+  }
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+  bgParticles.forEach(bp => {
+    ctx.beginPath();
+    ctx.arc(bp.x, bp.y, bp.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Pillars
+  pipes.forEach(p => {
+    let topGrad = ctx.createLinearGradient(p.x, 0, p.x + pipeWidth, 0);
+    topGrad.addColorStop(0, '#0e172a');
+    topGrad.addColorStop(0.5, '#1e293b');
+    topGrad.addColorStop(1, '#0e172a');
+    
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(p.x, 0, pipeWidth, p.top);
+    
+    ctx.strokeStyle = currentSkinColor;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(p.x, 0, pipeWidth, p.top);
+    
+    ctx.fillStyle = currentSkinColor;
+    ctx.fillRect(p.x - 4, p.top - 18, pipeWidth + 8, 18);
+    ctx.strokeRect(p.x - 4, p.top - 18, pipeWidth + 8, 18);
+
+    let botY = height - 45 - p.bottom;
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(p.x, botY, pipeWidth, p.bottom);
+    
+    ctx.strokeStyle = currentSkinColor;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(p.x, botY, pipeWidth, p.bottom);
+
+    ctx.fillStyle = currentSkinColor;
+    ctx.fillRect(p.x - 4, botY, pipeWidth + 8, 18);
+    ctx.strokeRect(p.x - 4, botY, pipeWidth + 8, 18);
+  });
+
+  // Floor
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, height - 45, width, 45);
+  ctx.strokeStyle = currentSkinColor;
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, height - 45); ctx.lineTo(width, height - 45); ctx.stroke();
+
+  // Particles
+  particles.forEach(pt => {
+    ctx.save();
+    ctx.globalAlpha = pt.alpha;
+    ctx.fillStyle = pt.color;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Player Character
+  ctx.save();
+  ctx.translate(bird.x, bird.y);
+  ctx.rotate(bird.rotation);
+
+  ctx.shadowColor = currentSkinColor;
+  ctx.shadowBlur = 18;
+
+  ctx.fillStyle = currentSkinColor;
+  ctx.beginPath();
+  ctx.moveTo(18, 0);
+  ctx.lineTo(-16, -14);
+  ctx.lineTo(-10, 0);
+  ctx.lineTo(-16, 14);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 8, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#8b5cf6';
+  ctx.beginPath();
+  ctx.arc(6, -2, 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#ff2e93';
+  let wingOffset = Math.sin(bird.wingAngle) * 5;
+  ctx.beginPath();
+  ctx.moveTo(-6, -4);
+  ctx.lineTo(-18, -12 + wingOffset);
+  ctx.lineTo(-12, -2);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+bestScoreEl.textContent = bestScore;
+loop();
+</script>
+
+</body>
+</html>
