@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Press+Start+2P&display=swap');
+
+:root{
+  --bg:#09090e;
+  --bg-2:#12121c;
+  --surface:#181824;
+  --text:#f3f4f6;
+  --muted:#9ca3af;
+  --accent:#00ffcc;
+  --accent-2:#ff007f;
+  --btn:#00ffcc;
+  --on-btn:#050508;
+  --border:rgba(0,255,204,0.25);
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow:0 0 35px rgba(0,255,204,0.2);
+  --font-display:'Cairo',sans-serif;
+  --font-body:'Cairo',sans-serif;
+  --weight-display:800;
+  --x:1;
+}
+
+[dir=rtl]{--x:-1}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;overflow-x:clip;font-family:var(--font-body);font-size:1.0625rem;line-height:1.9;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:var(--weight-display);line-height:1.35;margin:0;color:#fff}
+h1{font-size:clamp(2.2rem,4vw,3.8rem);letter-spacing:-0.02em}
+h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+p{margin:0;color:var(--muted);max-width:60ch}
+a{color:inherit;text-decoration:none}
+.container{width:min(100% - 32px, 1100px);margin-inline:auto}
+
+/* Retro arcade badge font */
+.arcade-font{font-family:'Press Start 2P',monospace;font-size:0.75rem;letter-spacing:1px}
+
+/* Navbar */
+.nav{position:sticky;top:0;z-index:100;background:rgba(9,9,14,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.3rem;color:#fff}
+.brand-badge{background:color-mix(in srgb, var(--accent) 15%, transparent);color:var(--accent);padding:4px 10px;border-radius:6px;border:1px solid var(--accent);font-size:0.8rem}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--muted);font-weight:600;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* Hero section */
+.hero{padding-block:60px 40px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 20%, rgba(0,255,204,0.08) 0%, transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center}}
+@media(max-width:860px){.hero-grid p{margin-inline:auto}}
+
+.hero-content{display:flex;flex-direction:column;gap:20px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb, var(--accent) 12%, transparent);color:var(--accent);font-weight:700;font-size:0.9rem;width:fit-content}
+@media(max-width:860px){.tag{margin-inline:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;min-height:52px;border-radius:12px;font:700 1rem var(--font-body);cursor:pointer;border:1px solid transparent;transition:transform 0.2s,box-shadow 0.2s,filter 0.2s}
+.btn-primary{background:var(--accent);color:var(--on-btn);box-shadow:0 0 25px rgba(0,255,204,0.35)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-secondary{background:var(--surface);color:#fff;border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--accent);background:var(--bg-2)}
+.btn-group{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.btn-group{justify-content:center}}
+
+/* Game Container Card */
+.game-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.game-header{width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px}
+.game-title-bar{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent)}
+.live-dot{width:10px;height:10px;background:#22c55e;border-radius:50%;box-shadow:0 0 10px #22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* Canvas wrapper */
+.canvas-wrap{position:relative;width:100%;max-width:400px;aspect-ratio:3/4;background:#050508;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,0.1);box-shadow:inset 0 0 30px rgba(0,0,0,0.8)}
+canvas{width:100%;height:100%;display:block;cursor:pointer}
+
+.game-instructions{display:flex;gap:12px;font-size:0.85rem;color:var(--muted);text-align:center;justify-content:center;flex-wrap:wrap}
+.instruction-badge{background:var(--bg-2);padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.06)}
+
+/* Features section */
+.features{padding-block:80px;background:var(--bg-2);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:transform 0.3s,border-color 0.3s}
+.feature-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);display:grid;place-items:center;margin-bottom:20px}
+
+/* Controls info section */
+.controls-section{padding-block:80px}
+.controls-box{background:linear-gradient(135deg, var(--surface), var(--bg-2));border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:768px){.controls-box{grid-template-columns:1fr;text-align:center}}
+.controls-list{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.control-item{display:flex;align-items:center;gap:16px;background:var(--bg);padding:14px 20px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+@media(max-width:768px){.control-item{justify-content:center}}
+.key-badge{background:var(--accent);color:var(--on-btn);padding:6px 14px;border-radius:6px;font-weight:800;font-family:monospace}
+
+/* Footer */
+.footer{padding:40px 0;text-align:center;border-top:1px solid rgba(255,255,255,0.05);color:var(--muted);font-size:0.95rem}
