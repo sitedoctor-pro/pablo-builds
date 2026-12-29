@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفرض المنزلي رقم 3 - مادة الرياضيات (TCT & TCS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>الفرض المنزلي رقم 3 - رياضيات</h1>
+    <p>المستوى: الجذع مشترع أداب وععلوم / تكنولوجي (TCT & TCS) | الأستاذ: Nouti Zakaria</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Exercice 01 -->
+    <section class="exercise-card">
+      <h2 class="exercise-title">Exercice 01 : دراسة متعدد الحدود والتفاضل</h2>
+
+      <div class="question-block">
+        <div class="question-text">نعتبر متعدد الحدود: <span class="math-formula">P(x) = 2x³ - 7x² + 7x - 2</span></div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">1. أ) التحقق من أن 0 ليس جذراً لـ P(x):</div>
+        <div class="answer-box">
+          نعوض <span class="math-formula">x = 0</span> في متعدد الحدود:<br>
+          <span class="math-formula">P(0) = 2(0)³ - 7(0)² + 7(0) - 2 = -2 ≠ 0</span><br>
+          إذن <span class="highlight-val">0 ليس جذراً</span> لمتعدد الحدود P(x).
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">1. ب) تبيان أنه إذا كانت a جذراً لـ P(x) فإن 1/a جذر له أيضاً:</div>
+        <div class="answer-box">
+          نفترض أن <span class="math-formula">P(a) = 0</span>، أي <span class="math-formula">2a³ - 7a² + 7a - 2 = 0</span>.<br>
+          لنحسب <span class="math-formula">P(1/a)</span> (بما أن <span class="math-formula">a ≠ 0</span>):<br>
+          <div class="math-formula">P(1/a) = 2(1/a)³ - 7(1/a)² + 7(1/a) - 2</div>
+          <div class="math-formula">= 2/a³ - 7/a² + 7/a - 2 = (2 - 7a + 7a² - 2a³) / a³</div>
+          بما أن <span class="math-formula">2a³ - 7a² + 7a - 2 = 0</span>، فإن:<br>
+          <div class="math-formula">P(1/a) = - (2a³ - 7a² + 7a - 2) / a³ = 0 / a³ = 0</div>
+          إذن <span class="highlight-val">1/a هو أيضاً جذر</span> لـ P(x).
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">1. ج) تبيان أن 2 جذر لـ P(x):</div>
+        <div class="answer-box">
+          نعوض <span class="math-formula">x = 2</span>:<br>
+          <span class="math-formula">P(2) = 2(2)³ - 7(2)² + 7(2) - 2 = 2(8) - 7(4) + 14 - 2</span><br>
+          <span class="math-formula">= 16 - 28 + 14 - 2 = 30 - 30 = 0</span><br>
+          بما أن <span class="math-formula">P(2) = 0</span>، إذن <span class="highlight-val">2 جذر لـ P(x)</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">1. د) تحديد متعدد الحدود Q(x) بحيث: P(x) = (x - 2)Q(x) (باستعمال القسمة الإقليدية):</div>
+        <div class="answer-box">
+          نقوم بالقسمة الإقليدية لـ <span class="math-formula">2x³ - 7x² + 7x - 2</span> على <span class="math-formula">x - 2</span>:<br><br>
+          <div class="math-formula" style="line-height: 1.6; font-size: 1.05rem;">
+            2x³ - 7x² + 7x - 2  |__ x - 2 ________<br>
+          - (2x³ - 4x² )        |  <strong>2x² - 3x + 1</strong><br>
+          --------------------<br>
+               - 3x² + 7x - 2<br>
+             - (- 3x² + 6x)<br>
+             --------------------<br>
+                     x - 2<br>
+                   - (x - 2)<br>
+                   ---------<br>
+                       0
+          </div>
+          إذن الخارج هو: <span class="math-formula highlight-val">Q(x) = 2x² - 3x + 1</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">1. هـ) استنتاج تعميل لـ P(x) إلى جداء 3 متعددات حدود من الدرجة 1:</div>
+        <div class="answer-box">
+          لدينا <span class="math-formula">P(x) = (x - 2)(2x² - 3x + 1)</span>.<br>
+          نبحث عن جذور الحدودية <span class="math-formula">2x² - 3x + 1</span> بحساب المميز Δ:<br>
+          <span class="math-formula">Δ = (-3)² - 4(2)(1) = 9 - 8 = 1 > 0</span>.<br>
+          الجذران هما:<br>
+          <span class="math-formula">x₁ = (3 - 1) / 4 = 2/4 = 1/2</span><br>
+          <span class="math-formula">x₂ = (3 + 1) / 4 = 4/4 = 1</span><br>
+          إذن: <span class="math-formula">2x² - 3x + 1 = 2(x - 1/2)(x - 1) = (2x - 1)(x - 1)</span>.<br>
+          التعميل النهائي هو:<br>
+          <span class="math-formula highlight-val">P(x) = (x - 2)(2x - 1)(x - 1)</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">2. حل في ℝ المتراجحة P(x) ≤ 0 (باستعمال جدول الإشارة):</div>
+        <div class="answer-box">
+          نحدد إشارة عوامل P(x): الجذور هي <span class="math-formula">1/2, 1, 2</span>.<br>
+          <div class="table-container">
+            <table class="sign-table">
+              <tr>
+                <td>x</td>
+                <td>-∞</td>
+                <td></td>
+                <td>1/2</td>
+                <td></td>
+                <td>1</td>
+                <td></td>
+                <td>2</td>
+                <td></td>
+                <td>+∞</td>
+              </tr>
+              <tr>
+                <td>x - 2</td>
+                <td>-</td>
+                <td>|</td>
+                <td>-</td>
+                <td>|</td>
+                <td>-</td>
+                <td>0</td>
+                <td>+</td>
+                <td>|</td>
+                <td>+</td>
+              </tr>
+              <tr>
+                <td>2x - 1</td>
+                <td>-</td>
+                <td>0</td>
+                <td>+</td>
+                <td>|</td>
+                <td>+</td>
+                <td>|</td>
+                <td>+</td>
+                <td>|</td>
+                <td>+</td>
+              </tr>
+              <tr>
+                <td>x - 1</td>
+                <td>-</td>
+                <td>|</td>
+                <td>-</td>
+                <td>0</td>
+                <td>+</td>
+                <td>|</td>
+                <td>+</td>
+                <td>|</td>
+                <td>+</td>
+              </tr>
+              <tr>
+                <td><strong>P(x)</strong></td>
+                <td><strong>-</strong></td>
+                <td>0</td>
+                <td><strong>+</strong></td>
+                <td>0</td>
+                <td><strong>-</strong></td>
+                <td>0</td>
+                <td><strong>+</strong></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </table>
+          </div>
+          مجموعة الحلول هي المجالين حيث P(x) ≤ 0:<br>
+          <span class="math-formula highlight-val">S = ]-∞, 1/2] ∪ [1, 2]</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">3. حل في ℝ المعادلة: 2|x|³ - 7|x|² + 7|x| - 2 = 0</div>
+        <div class="answer-box">
+          نضع <span class="math-formula">X = |x|</span> حيث <span class="math-formula">X ≥ 0</span>.<br>
+          تصبح المعادلة هي: <span class="math-formula">P(X) = 0</span>.<br>
+          حسب السؤال 1، جذور P(X) هي <span class="math-formula">1/2, 1, 2</span>.<br>
+          إذن: <span class="math-formula">|x| = 1/2</span> أو <span class="math-formula">|x| = 1</span> أو <span class="math-formula">|x| = 2</span>.<br>
+          ومنه فإن حلول المعادلة في ℝ هي:<br>
+          <span class="math-formula highlight-val">S = {-2, -1, -1/2, 1/2, 1, 2}</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Exercice 02 -->
+    <section class="exercise-card">
+      <h2 class="exercise-title">Exercice 02 : المتراجحات، المعادلات والقيمة المطلقة</h2>
+
+      <div class="question-block">
+        <div class="question-text">1. أ) حل في ℝ المعادلات والمتراجحات التالية:</div>
+        <div class="answer-box">
+          <ul>
+            <li><strong>(x - 1) / (4x + 3) &gt; 0 :</strong><br>
+                الجذور والقيم المنعدمة: المقام ينعدم في <span class="math-formula">-3/4</span>، والبسط في <span class="math-formula">1</span>.<br>
+                مجموعة الحلول: <span class="math-formula highlight-val">S = ]-∞, -3/4[ ∪ ]1, +∞[</span>.</li>
+            <br>
+            <li><strong>(x - 1) / (4x + 3) = 0 :</strong><br>
+                البسط ينعدم والمقام يخالف صفر:<br>
+                <span class="math-formula highlight-val">S = {1}</span>.</li>
+            <br>
+            <li><strong>x² - 4x + 3 = 0 :</strong><br>
+                المميز Δ = 4 &gt; 0، الجذران هما 1 و 3.<br>
+                <span class="math-formula highlight-val">S = {1, 3}</span>.</li>
+            <br>
+            <li><strong>(-4x + 3)(x - 1) &lt; 0 :</strong><br>
+                الجذور هي <span class="math-formula">3/4</span> و <span class="math-formula">1</span>.<br>
+                مجموعة الحلول: <span class="math-formula highlight-val">S = ]-∞, 3/4[ ∪ ]1, +∞[</span>.</li>
+            <br>
+            <li><strong>(x² - 4x) / (4x - 1) = 0 :</strong><br>
+                <span class="math-formula">x² - 4x = 0 ⟹ x(x - 4) = 0</span> (مع <span class="math-formula">x ≠ 1/4</span>).<br>
+                <span class="math-formula highlight-val">S = {0, 4}</span>.</li>
+            <br>
+            <li><strong>-x² + x - 1 = 0 :</strong><br>
+                المميز Δ = 1² - 4(-1)(-1) = 1 - 4 = -3 &lt; 0.<br>
+                <span class="math-formula highlight-val">S = ∅</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">1. ب) استنتاج مجموعة حلول المتراجحة (I) : x² - 4x &gt; 0</div>
+        <div class="answer-box">
+          لدينا <span class="math-formula">x² - 4x = x(x - 4)</span>.<br>
+          تنعدم في 0 و 4، وإشارتها موجبة خارج الجذرين:<br>
+          <span class="math-formula highlight-val">S = ]-∞, 0[ ∪ ]4, +∞[</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">2. حل في ℝ المعادلتين:</div>
+        <div class="answer-box">
+          <ul>
+            <li><strong>(E₁) : x² - 4|x - 1| - 1 = 0</strong><br>
+                ندرس الحالتين حسب إشارة <span class="math-formula">x - 1</span>:<br>
+                - إذا كان <span class="math-formula">x ≥ 1</span>: <span class="math-formula">x² - 4x + 3 = 0</span> ⟹ الجذران هما 1 و 3 (كلاهما ينتمي لـ <span class="math-formula">[1, +∞[</span>).<br>
+                - إذا كان <span class="math-formula">x &lt; 1</span>: <span class="math-formula">x² + 4x - 5 = 0</span> ⟹ الجذران هما 1 (مرفوض) و -5 (ينتمي لـ <span class="math-formula">]-∞, 1[</span>).<br>
+                إذن: <span class="math-formula highlight-val">S = {-5, 1, 3}</span>.</li>
+            <br>
+            <li><strong>(E₂) : |x + 1| - 3|x - 2| + 1 = 0</strong><br>
+                باستعمال دراسة المجالات <span class="math-formula">]-∞, -1[</span>، <span class="math-formula">[-1, 2[</span>، و <span class="math-formula">[2, +∞[</span>:<br>
+                نجد بعد التبسيط والتحقق:<br>
+                <span class="math-formula highlight-val">S = {2, 5/2}</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">3. حل في ℝ المعادلة: (E₃) : √(x - 1) = x - 2</div>
+        <div class="answer-box">
+          شرط الوجود: <span class="math-formula">x - 1 ≥ 0 ⟹ x ≥ 1</span>.<br>
+          برفع الطرفين للقوة 2 (بشرط <span class="math-formula">x - 2 ≥ 0 ⟹ x ≥ 2</span>):<br>
+          <span class="math-formula">x - 1 = (x - 2)² ⟹ x - 1 = x² - 4x + 4 ⟹ x² - 5x + 5 = 0</span>.<br>
+          Δ = 25 - 20 = 5 &gt; 0.<br>
+          الجذران هما: <span class="math-formula">x₁ = (5 - √5)/2</span> (مرفوض لأنه أصغر من 2) و <span class="math-formula">x₂ = (5 + √5)/2</span>.<br>
+          إذن: <span class="math-formula highlight-val">S = {(5 + √5)/2}</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">4. حل في ℝ المتراجحة: -x² + x &gt; 0</div>
+        <div class="answer-box">
+          <span class="math-formula">-x(x - 1) &gt; 0</span><br>
+          الجذران هما 0 و 1، وإشارة معامل x² سالبة (-1)، إذن المتراجحة تكون موجبة بين الجذرين:<br>
+          <span class="math-formula highlight-val">S = ]0, 1[</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Exercice 03 -->
+    <section class="exercise-card">
+      <h2 class="exercise-title">Exercice 03 : دراسة المعادلة من الدرجة الثانية ax² + bx + c = 0</h2>
+
+      <div class="question-block">
+        <div class="question-text">1. تبيان أنه إذا كان c = 0 فإن S ≠ ∅:</div>
+        <div class="answer-box">
+          إذا كان <span class="math-formula">c = 0</span>، تصبح المعادلة: <span class="math-formula">ax² + bx = 0 ⟹ x(ax + b) = 0</span>.<br>
+          بما أن <span class="math-formula">0</span> حل لهذه المعادلة (لأن <span class="math-formula">0 × (a(0) + b) = 0</span>)، فإن مجموعة الحلول تضم على الأقل الصفر.<br>
+          إذن <span class="highlight-val">S ≠ ∅</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">2. تبيان أنه إذا كان ac ≤ 0 فإن S ≠ ∅:</div>
+        <div class="answer-box">
+          نحسب المميز Δ:<br>
+          <span class="math-formula">Δ = b² - 4ac</span>.<br>
+          بما أن <span class="math-formula">ac ≤ 0</span>، إذن <span class="math-formula">-4ac ≥ 0</span>.<br>
+          وبما أن <span class="math-formula">b² ≥ 0</span>، فإن مجموع عددين موجبين هو عدد موجب أو منعدم: <span class="math-formula">Δ ≥ 0</span>.<br>
+          بما أن المميز موجب أو منعدم، إذن المعادلة تقبل حلا على الأقل.<br>
+          إذن <span class="highlight-val">S ≠ ∅</span>.
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">3. تبيان أنه إذا كان a + b + c = 0 فإن S ≠ ∅:</div>
+        <div class="answer-box">
+          لنلاحظ تعويض العدد <span class="math-formula">1</span> في المعادلة:<br>
+          <span class="math-formula">a(1)² + b(1) + c = a + b + c</span>.<br>
+          بما أن الفرضية هي <span class="math-formula">a + b + c = 0</span>، فإن <span class="math-formula">1</span> هو حل للمعادلة.<br>
+          إذن مجموعة الحلول غير فارغة وتضم العدد 1 على الأقل: <span class="math-formula highlight-val">S ≠ ∅</span>.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>تم إعداد هذا الحل بعناية فائقة لتسهيل المراجعة والفهم | الرياضيات للمستوى التأهيلي</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
